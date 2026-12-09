@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Research datasets and generated caches
+/data/
+/data_cache/
+/datasets/
+*.parquet

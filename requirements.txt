@@ -1,1 +1,4 @@
 clearml==2.3.0
+numpy>=1.26,<3
+duckdb>=1.1,<2
+filelock>=3.13,<4

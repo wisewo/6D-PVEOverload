@@ -28,9 +28,9 @@ def sums(x, offsets):
     return np.add.reduceat(x, offsets, axis=0)
 
 
-def decisions(values, task, segment, window, real, task_server, server, usable, day):
-    """day=3/4 (0-based). Membership and capacity use only windows < t."""
-    if day not in (3, 4):
+def decisions(values, task, segment, window, real, task_server, server, usable, day, *, allow_final=False):
+    """Day 3/4 (0-based); day 5 requires explicit final-evaluation opt-in. Causal membership/capacity."""
+    if day not in (3, 4) and not (allow_final and day == 5):
         raise ValueError('Pilot only supports m2_train and val')
     parts = []
     for lo in range(H-1, len(window), 500_000):

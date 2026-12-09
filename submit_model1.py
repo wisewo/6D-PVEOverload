@@ -117,8 +117,14 @@ def write_summary(Task, reports):
                              "status": status(found[0]) if found else "not_submitted",
                              "task_id": found[0].id if found else None})
     path = Path("model1_results.json")
+    # Preserve actual reports, including manual tasks that failed strict matching.
+    # This is diagnostic evidence, not acceptance of an unverified experiment.
+    observed = [{"task_id": t.id, "task_name": t.name, "status": status(t), "report": report}
+                for t, report in reports
+                if report and report.get("schema") == "model1-v1"]
     path.write_text(json.dumps({"commit": COMMIT, "dataset_id": DATASET_ID,
-                                "experiments": rows}, indent=2), encoding="utf-8")
+                                "experiments": rows, "observed_reports": observed},
+                               indent=2), encoding="utf-8")
     print(f"RESULTS_SAVED {path.resolve()}", flush=True)
 
 
@@ -134,6 +140,12 @@ def configure_clone(t, args):
         if legacy != dest and legacy in current:
             t.set_parameter(legacy, value)
     t.set_tags(["model1", "v1.6", "full-training"])
+    actual = t.get_parameters()
+    wrong = {key: (value, actual.get("Args/" + key.replace("-", "_")))
+             for key, value in values.items()
+             if str(actual.get("Args/" + key.replace("-", "_"), "")) != value}
+    if wrong:
+        raise RuntimeError(f"Parameter verification failed: {wrong}")
 
 
 def ensure(Task, name, args, retry, reports, templates=None):
@@ -216,7 +228,20 @@ def main():
         for name, args in jobs("pilot"):
             done = verified(reports, args)
             if not done:
-                missing.append(name)
+                if args["smoke"] == "1":
+                    missing.append(name)
+                else:
+                    # Baseline metrics are independent of neural training.
+                    # Never resubmit an unverified manual baseline here.
+                    print(f"BASELINE_UNVERIFIED {name}: review observed_reports in model1_results.json; continuing full training", flush=True)
+                    for t, report in reports:
+                        cfg = (report or {}).get("config", {})
+                        if cfg.get("model") == args["model"]:
+                            print(f"  candidate {t.name} {t.id}: train={cfg.get('train_datasets')} "
+                                  f"mode={cfg.get('mode')} commit={(report or {}).get('commit')} "
+                                  f"train_samples={(report or {}).get('train_samples')} "
+                                  f"val_samples={ {d: v.get('samples') for d, v in (report or {}).get('validation', {}).items()} }",
+                                  flush=True)
             else:
                 print(f"REUSE PILOT {name}: {done[0][0].name} {done[0][0].id}", flush=True)
                 if args["smoke"] == "1":
@@ -226,7 +251,7 @@ def main():
                     else:
                         templates[args["model"]] = source
         if missing:
-            raise RuntimeError("Unverified pilot jobs: " + ", ".join(missing) +
+            raise RuntimeError("Unverified neural smoke jobs: " + ", ".join(missing) +
                                ". No new tasks submitted. Existing manual jobs are preserved.")
     errors = []
     for name, args in plan:

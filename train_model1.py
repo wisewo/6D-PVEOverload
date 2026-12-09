@@ -145,7 +145,7 @@ def run(args, task):
               "epochs_completed": epochs if neural else 0, "train_mse": history,
               "parameter_count": sum(p.numel() for p in net.parameters()) if neural else 0,
               "validation": results, "predictions_clipped_to": [0, 1],
-              "torch": torch.__version__, "cuda": torch.version.cuda}
+              "torch": str(torch.__version__), "cuda": torch.version.cuda}
     print(json.dumps(report, indent=2), flush=True)
     with tempfile.TemporaryDirectory() as tmp:
         root = Path(tmp)

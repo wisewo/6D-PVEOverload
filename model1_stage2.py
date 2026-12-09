@@ -55,7 +55,7 @@ def cross(args, task, source_task, source_report):
         raise RuntimeError("Source checkpoint download failed")
     digest = hashlib.sha256(Path(path).read_bytes()).hexdigest()
     ckpt = torch.load(path, map_location="cpu", weights_only=True)
-    if ckpt.get("report") != source_report:
+    if json.loads(json.dumps(ckpt.get("report"))) != source_report:
         raise RuntimeError("Checkpoint report differs from source metrics artifact")
     inputs, targets = feature_names(args.mode, False)
     stats = source_report["train_stats"]

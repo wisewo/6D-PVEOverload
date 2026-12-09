@@ -30,4 +30,26 @@ x=features(np.ones((2,8)),np.ones((2,6,2)),a)
 assert x.shape==(2,25)
 models=fit_quantiles(x,a,threads=1)
 assert len(models)==2 and np.isfinite(models[0].predict(x)).all()
+
+# Validate the actual forecast adapter and all policy input shapes on CPU.
+# No checkpoint downloads or real-data access are needed.
+import torch
+from model2_pilot import forecast
+from model1 import build_model
+torch.manual_seed(20261209)
+torch.set_num_threads(1)
+v=np.repeat([[.2,.2,.1,.1]],2*(H+F),0).astype(np.float32)
+nets={m:(build_model(m,2,2).eval(),torch.zeros(2),torch.ones(2))
+      for m in ('lstm','transformer')}
+summary,preds=forecast(v,a,nets,torch.device('cpu'))
+assert summary.shape==(2,8)
+assert set(preds)=={'persistence','moving_average','lstm','transformer','hybrid'}
+assert all(p.shape==(2,F,2) and np.isfinite(p).all() for p in preds.values())
+assert np.allclose(preds['persistence'],[.2,.1])
+assert np.allclose(preds['moving_average'],[.2,.1])
+assert np.allclose(preds['hybrid'][:,:,0],preds['lstm'][:,:,0])
+assert np.allclose(preds['hybrid'][:,:,1],preds['persistence'][:,:,1])
+for p in preds.values():
+    score=evaluate(project(p.max(1),a),a)
+    assert score['observed_task_slots']==12
 print('MODEL2_CORE_SYNTHETIC_PASS')

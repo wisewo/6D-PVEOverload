@@ -5,6 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 import time
+import runpy
 
 import numpy as np
 import torch
@@ -90,12 +91,15 @@ def main():
     torch.manual_seed(20261209)
     device=torch.device('cuda')
     print(f'MODEL2_START dataset={args.dataset} commit={checkout_sha()} GPU={torch.cuda.get_device_name(0)}',flush=True)
+    # Run the identical committed synthetic checks inside the actual worker environment.
+    runpy.run_path(str(Path(__file__).resolve().parent / 'tests' / 'test_model2_core.py'))
     nets={}; lineage={}
     for model,tid in [('lstm',args.lstm_task),('transformer',args.transformer_task)]:
         nets[model],lineage[model]=load_forecaster(Task,tid,model,args.dataset,device)
     root=download_verified_dataset()
     cache=get_cache(args.dataset,root)
     arrays=load_arrays(cache)
+    print('MODEL2_CACHE_READY',args.dataset,flush=True)
     tr=decisions(*arrays,3)
     va=decisions(*arrays,4)
     print('DECISION_COVERAGE',json.dumps({'m2_train':tr.audit,'val':va.audit}),flush=True)
@@ -109,10 +113,12 @@ def main():
     with tempfile.TemporaryDirectory() as tmp:
         for model in ('persistence','lstm'):
             tick=time.perf_counter()
+            print('MODEL2_FIT_START',args.dataset,model,flush=True)
             boosters=fit_quantiles(features(xt,pt[model],tr),tr)
             x=features(xv,pv[model],va)
             requests['learned-'+model]=np.column_stack([b.predict(x,num_threads=4) for b in boosters])
             learned_times[model]=time.perf_counter()-tick
+            print('MODEL2_FIT_DONE',args.dataset,model,learned_times[model],flush=True)
             for name,b in zip(('cpu','mem'),boosters):
                 path=Path(tmp)/f'{model}_{name}.txt'
                 b.save_model(str(path))

@@ -31,6 +31,24 @@ class Stage2Tests(unittest.TestCase):
         self.assertTrue(source_ok(r,"persistence","joint","alibaba"))
         self.assertFalse(source_ok(r,"persistence","joint","borg"))
 
+    def test_cross_report_contract_before_json_serialization(self):
+        from model1 import feature_names
+        for name,spec in jobs():
+            if spec["kind"] != "cross":
+                continue
+            inputs,targets=feature_names(spec["mode"], False)
+            self.assertIsInstance(inputs,tuple)
+            self.assertIsInstance(targets,tuple)
+            r={"schema":"model1-cross-v1","commit":"revision","dataset_id":DATASET_ID,
+               "config":dict(spec,source_task_id="source"),
+               "history":24,"horizon":6,"inputs":list(inputs),"targets":list(targets),
+               "train_samples":{spec["train_datasets"]:TRAIN[spec["train_datasets"]]},
+               "epochs_completed":10,"source_task_id":"source",
+               "validation":{spec["eval_datasets"]:{"samples":VAL[spec["eval_datasets"]]}}}
+            self.assertTrue(result_ok(r,spec,"revision","source"))
+            r["inputs"]=inputs
+            self.assertFalse(result_ok(r,spec,"revision","source"))
+
 
 if __name__ == "__main__":
     unittest.main()

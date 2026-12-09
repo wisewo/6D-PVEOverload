@@ -95,7 +95,7 @@ def cross(args, task, source_task, source_report):
             for h, value in enumerate(values[metric+"_by_horizon"], 1):
                 logger.report_scalar(f"{args.eval_datasets}/val/{metric}_by_horizon", resource, iteration=h, value=value)
     report = {"schema": "model1-cross-v1", "commit": checkout_sha(), "dataset_id": DATASET_ID,
-              "config": vars(args).copy(), "inputs": inputs, "targets": targets,
+              "config": vars(args).copy(), "inputs": list(inputs), "targets": list(targets),
               "history": HISTORY, "horizon": HORIZON,
               "train_samples": source_report["train_samples"], "train_stats": stats,
               "epochs_completed": source_report["epochs_completed"],

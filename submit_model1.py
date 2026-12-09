@@ -9,6 +9,9 @@ REPO = "https://github.com/wisewo/6D-PVEOverload.git"
 COMMIT = "b107089ba19abc9b293c675f6dc5306f685c27e0"
 QUEUE = "lab-poc"
 PREFIX = "m1-v16-" + COMMIT[:8]
+DATASET_ID = "dc52fbf80e964b7da2097d73d233b757"
+TRAIN_COUNTS = {"alibaba": 1217303, "borg": 5280033}
+VAL_COUNTS = {"alibaba": 440787, "borg": 1773848}
 
 
 def jobs(phase):
@@ -21,7 +24,7 @@ def jobs(phase):
                 "lr": "0.001", "seed": "20261209", "use-max": "0", "ma-window": "24"}
         return name, args
     if phase == "pilot":
-        return [job("transformer", "alibaba", smoke=1)] + [
+        return [job(m, "alibaba", smoke=1) for m in ("lstm", "transformer")] + [
             job(m, d) for d in ("alibaba", "borg")
             for m in ("persistence", "moving_average")]
     if phase == "full":
@@ -58,7 +61,8 @@ def read_report(task):
 
 
 def matches(report, args):
-    if not report or report.get("commit") != COMMIT:
+    if (not report or report.get("commit") != COMMIT
+            or report.get("dataset_id") != DATASET_ID or report.get("schema") != "model1-v1"):
         return False
     config = report.get("config", {})
     fields = ["model", "mode", "train-datasets", "smoke", "use-max"]
@@ -69,7 +73,14 @@ def matches(report, args):
     return (all(str(config.get(k.replace("-", "_"))) == args[k] for k in fields)
             and not config.get("train_cap_per_dataset")
             and config.get("eval_datasets") in ("", args["train-datasets"])
-            and args["train-datasets"] in report.get("validation", {}))
+            and args["train-datasets"] in report.get("validation", {})
+            and report.get("train_samples", {}).get(args["train-datasets"]) ==
+                (8192 if args["smoke"] == "1" else TRAIN_COUNTS[args["train-datasets"]])
+            and report["validation"][args["train-datasets"]].get("samples") ==
+                (2048 if args["smoke"] == "1" else VAL_COUNTS[args["train-datasets"]])
+            and report.get("epochs_completed") ==
+                (0 if args["model"] in ("persistence", "moving_average")
+                 else 1 if args["smoke"] == "1" else int(args["epochs"])))
 
 
 def completed_reports(Task):
@@ -91,7 +102,41 @@ def verified(reports, args):
     return [(t, r) for t, r in reports if matches(r, args)]
 
 
-def ensure(Task, name, args, retry, reports):
+def write_summary(Task, reports):
+    rows = []
+    for phase in ("pilot", "full"):
+        for name, args in jobs(phase):
+            done = verified(reports, args)
+            if done:
+                t, report = done[0]
+                rows.append({"phase": phase, "name": name, "task_id": t.id,
+                             "task_name": t.name, "status": status(t), "report": report})
+            else:
+                found = find(Task, name, args)
+                rows.append({"phase": phase, "name": name, "args": args,
+                             "status": status(found[0]) if found else "not_submitted",
+                             "task_id": found[0].id if found else None})
+    path = Path("model1_results.json")
+    path.write_text(json.dumps({"commit": COMMIT, "dataset_id": DATASET_ID,
+                                "experiments": rows}, indent=2), encoding="utf-8")
+    print(f"RESULTS_SAVED {path.resolve()}", flush=True)
+
+
+def configure_clone(t, args):
+    # ClearML's argparse integration uses parser destination names.
+    # Also update any existing hyphenated legacy keys to prevent ambiguity.
+    current = t.get_parameters()
+    values = {**args, "eval-datasets": "", "train-cap-per-dataset": "0"}
+    for key, value in values.items():
+        dest = "Args/" + key.replace("-", "_")
+        t.set_parameter(dest, value)
+        legacy = "Args/" + key
+        if legacy != dest and legacy in current:
+            t.set_parameter(legacy, value)
+    t.set_tags(["model1", "v1.6", "full-training"])
+
+
+def ensure(Task, name, args, retry, reports, templates=None):
     done = verified(reports, args)
     if done:
         t, _ = done[0]
@@ -113,11 +158,20 @@ def ensure(Task, name, args, retry, reports):
         t = existing[0]
         raise RuntimeError(f"{name}: existing {status(t)} task {t.id}; use --retry-failed after inspection")
     else:
-        t = Task.create(project_name=PROJECT, task_name=name,
-                        task_type=Task.TaskTypes.training, repo=REPO,
-                        commit=COMMIT, script="train_model1.py", working_directory=".",
-                        argparse_args=list(args.items()), add_task_init_call=False)
+        if templates is not None:
+            t = Task.clone(source_task=templates[args["model"]], name=name)
+        else:
+            t = Task.create(project_name=PROJECT, task_name=name,
+                            task_type=Task.TaskTypes.training, repo=REPO,
+                            branch="model1-initial", commit=COMMIT, script="train_model1.py",
+                            working_directory=".", argparse_args=list(args.items()),
+                            add_task_init_call=False)
         print(f"CREATED {name}: {t.id}", flush=True)
+    if templates is not None:
+        # Pin the source again even for a previously created draft.
+        t.set_script(repository=REPO, branch="model1-initial", commit=COMMIT,
+                     working_dir=".", entry_point="train_model1.py", diff="")
+        configure_clone(t, args)
     Task.enqueue(t, queue_name=QUEUE)
     print(f"QUEUED {name}: {t.id}", flush=True)
     return t
@@ -141,6 +195,8 @@ def main():
     if not any(q.name == QUEUE for q in queues):
         raise RuntimeError(f"Existing queue {QUEUE!r} not found; refusing to create a new queue")
     reports = completed_reports(Task)
+    write_summary(Task, reports)
+    templates = None
     if a.phase == "status":
         for name, args in plan:
             done = verified(reports, args)
@@ -156,22 +212,30 @@ def main():
         return
     if a.phase == "full":
         missing = []
+        templates = {}
         for name, args in jobs("pilot"):
             done = verified(reports, args)
             if not done:
                 missing.append(name)
             else:
                 print(f"REUSE PILOT {name}: {done[0][0].name} {done[0][0].id}", flush=True)
+                if args["smoke"] == "1":
+                    source = done[0][0]
+                    if "model1_checkpoint" not in source.artifacts:
+                        missing.append(name + " (checkpoint missing)")
+                    else:
+                        templates[args["model"]] = source
         if missing:
             raise RuntimeError("Unverified pilot jobs: " + ", ".join(missing) +
                                ". No new tasks submitted. Existing manual jobs are preserved.")
     errors = []
     for name, args in plan:
         try:
-            ensure(Task, name, args, a.retry_failed, reports)
+            ensure(Task, name, args, a.retry_failed, reports, templates)
         except Exception as exc:
             errors.append(name)
             print(f"ERROR {name}: {exc}", flush=True)
+    write_summary(Task, completed_reports(Task))
     if errors:
         raise SystemExit(f"Submission incomplete ({len(errors)} errors). Existing tasks were not deleted.")
     print(f"BATCH_SUBMIT_PASS phase={a.phase} tasks={len(plan)}. Workers now run independently.", flush=True)

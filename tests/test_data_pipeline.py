@@ -62,5 +62,7 @@ class ContractTests(unittest.TestCase):
             np.save(root/'server_values.npy',np.ones((1,NWIN,6),np.float32))
             np.save(root/'server_usable.npy',np.ones((1,NWIN),bool))
             sw=ServerWindows(root); self.assertEqual(sw.history('s',24)[0].shape,(24,6)); self.assertEqual(sw.reference_target('s',24)[0].shape,(6,6))
+            # Windows keeps mmap files locked while these views are alive.
+            del d, cap, sw
 
 if __name__=='__main__': unittest.main()

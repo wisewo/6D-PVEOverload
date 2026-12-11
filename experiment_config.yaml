@@ -1,0 +1,90 @@
+version: 2
+repository: https://github.com/wisewo/6D-PVEOverload.git
+branch: experiment-v2
+base_commit: 8131fa45723af4a7c237b13afa111299b953ab74
+dataset_id: dc52fbf80e964b7da2097d73d233b757
+datasets: [alibaba, borg]
+project: 6D-PVEOverload/Experiments-v2
+queue: lab-poc
+parallelism: 18
+poll_seconds: 20
+max_retries: 2
+history: 24
+horizon: 6
+inputs: [cpu_mean, mem_mean]
+targets: [cpu_mean, mem_mean]
+sample_seed: 162412
+metric: mean_resource_horizon_mae_clipped_capacity
+patience: 2
+tree_patience: 8
+tree_threads: 6
+stages:
+  A1: {train_cap: 2048, val_cap: 512, epochs: 1, rounds: 3, seeds: [20261209]}
+  A2: {train_cap: 16384, val_cap: 4096, epochs: 10, rounds: 64, seeds: [20261209]}
+  A3: {train_cap: null, val_cap: null, epochs: 10, rounds: 64, seeds: [20261209, 20261210]}
+  A4: {train_cap: null, val_cap: null, seeds: [20261209, 20261210, 20261211]}
+# Four architecture/training presets crossed with three rates. c00 is the smoke anchor.
+models:
+  lstm:
+    rates: [0.001, 0.0005, 0.002]
+    presets:
+      - {hidden: 128, layers: 2, dropout: 0.1, batch: 256}
+      - {hidden: 32, layers: 1, dropout: 0, batch: 256, optimizer: rmsprop}
+      - {hidden: 64, layers: 1, dropout: 0, batch: 1024}
+      - {hidden: 64, layers: 2, dropout: 0.1, batch: 1024}
+  transformer:
+    rates: [0.001, 0.0005, 0.0002]
+    presets:
+      - {hidden: 128, layers: 2, heads: 4, ffn: 256, dropout: 0.1, batch: 256}
+      - {hidden: 32, layers: 1, heads: 4, ffn: 64, dropout: 0.1, batch: 1024}
+      - {hidden: 64, layers: 2, heads: 4, ffn: 128, dropout: 0.1, batch: 1024}
+      - {hidden: 32, layers: 2, heads: 2, ffn: 128, dropout: 0.2, batch: 1024}
+  dlinear:
+    rates: [0.001, 0.0003, 0.003]
+    presets:
+      - {kernel: 7, individual: false, batch: 1024}
+      - {kernel: 3, individual: false, batch: 1024}
+      - {kernel: 13, individual: false, batch: 1024}
+      - {kernel: 7, individual: true, batch: 1024}
+  nlinear:
+    rates: [0.001, 0.0003, 0.003]
+    presets:
+      - {individual: false, batch: 1024}
+      - {individual: true, batch: 1024}
+      - {individual: false, batch: 256}
+      - {individual: true, batch: 256}
+  lightgbm:
+    rates: [0.05, 0.1, 0.025]
+    presets:
+      - {leaves: 31, min_data: 20, max_bin: 127}
+      - {leaves: 15, min_data: 40, max_bin: 127}
+      - {leaves: 31, min_data: 80, max_bin: 63}
+      - {leaves: 63, min_data: 40, max_bin: 63}
+  tcn:
+    rates: [0.001, 0.0005, 0.004]
+    presets:
+      - {hidden: 32, layers: 3, kernel: 3, dropout: 0.1, batch: 1024}
+      - {hidden: 32, layers: 2, kernel: 5, dropout: 0, batch: 1024}
+      - {hidden: 64, layers: 3, kernel: 3, dropout: 0.1, batch: 1024}
+      - {hidden: 16, layers: 3, kernel: 3, dropout: 0, batch: 1024}
+  tsmixer:
+    rates: [0.001, 0.0001, 0.0005]
+    presets:
+      - {hidden: 32, layers: 2, dropout: 0.1, batch: 1024}
+      - {hidden: 32, layers: 4, dropout: 0.3, batch: 1024}
+      - {hidden: 64, layers: 2, dropout: 0.2, batch: 1024}
+      - {hidden: 16, layers: 1, dropout: 0.1, batch: 1024}
+  itransformer:
+    rates: [0.0005, 0.001, 0.0002]
+    presets:
+      - {hidden: 32, heads: 4, layers: 2, ffn: 64, dropout: 0.1, batch: 1024}
+      - {hidden: 64, heads: 4, layers: 3, ffn: 64, dropout: 0.1, batch: 1024}
+      - {hidden: 16, heads: 2, layers: 1, ffn: 32, dropout: 0.1, batch: 1024}
+      - {hidden: 32, heads: 2, layers: 2, ffn: 128, dropout: 0.2, batch: 1024}
+  patchtst:
+    rates: [0.0001, 0.0005, 0.001]
+    presets:
+      - {patch: 6, stride: 3, hidden: 16, heads: 4, layers: 2, ffn: 64, dropout: 0.1, batch: 512}
+      - {patch: 8, stride: 4, hidden: 16, heads: 4, layers: 3, ffn: 128, dropout: 0.3, batch: 512}
+      - {patch: 4, stride: 2, hidden: 32, heads: 4, layers: 1, ffn: 64, dropout: 0.1, batch: 512}
+      - {patch: 6, stride: 3, hidden: 32, heads: 4, layers: 2, ffn: 64, dropout: 0.2, batch: 512}

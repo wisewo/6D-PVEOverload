@@ -1,7 +1,7 @@
 """One last allocation-aware router pilot: expert and margin as one action."""
 import numpy as np
 from model2_core import project, sums, MARGINS
-from router_core import EXPERTS, RESOURCES, FEATURE_NAMES
+from router_core import EXPERTS, RESOURCES, FEATURE_NAMES, fit_booster
 
 WEIGHTS = (4, 9)
 ACTIONS = [(m, g) for m in EXPERTS for g in MARGINS]
@@ -28,7 +28,7 @@ def targets(req,d,keep):
     return result
 
 
-def train(x,y,rounds=100,threads=4,min_leaf=50,experts=EXPERTS):
+def train(x,y,rounds=100,threads=4,min_leaf=50,experts=EXPERTS,snapshots=None,save=None):
     import lightgbm as lgb
     n = len(x)
     if y.shape != (len(experts)*len(MARGINS),n,2,2) or not np.isfinite(y).all():
@@ -42,8 +42,9 @@ def train(x,y,rounds=100,threads=4,min_leaf=50,experts=EXPERTS):
         for r,name in enumerate(RESOURCES):
             for k,metric in enumerate(('shortage','waste')):
                 label = y[sl,:,r,k].reshape(-1)*1e4
-                models[f'{expert}_{name}_{metric}'] = lgb.train(params,lgb.Dataset(a,label=label,
-                    feature_name=CONTEXT_NAMES+['margin']),num_boost_round=rounds)
+                key = f'{expert}_{name}_{metric}'
+                models[key] = fit_booster(key,params,lgb.Dataset(a,label=label,
+                    feature_name=CONTEXT_NAMES+['margin']),rounds,snapshots,save)
     return models
 
 

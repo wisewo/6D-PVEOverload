@@ -105,6 +105,11 @@ class ClearMLBackend:
         return self.Task.get_task(task_id=task_id)
 
     def reconcile(self, attempt, job, state, previous, persist):
+        params = {"V2/config_hash": state["config_hash"], "V2/commit": self.commit,
+                  "V2/job": canonical(job), "V2/resume_from": canonical(list(reversed(previous)))}
+        return self.reconcile_script(attempt, "train_model1_v2.py", params, persist)
+
+    def reconcile_script(self, attempt, script, params, persist):
         name = attempt["name"]
         if attempt["id"]:
             t = self.get(attempt["id"])
@@ -114,15 +119,13 @@ class ClearMLBackend:
             t = matches[0] if matches else self.Task.create(
                 project_name=self.cfg["project"], task_name=name, task_type=self.Task.TaskTypes.training,
                 repo=self.cfg["repository"], branch=self.cfg["branch"], commit=self.commit,
-                script="train_model1_v2.py", working_directory=".", requirements_file=str(ROOT / attempt["requirements"]),
+                script=script, working_directory=".", requirements_file=str(ROOT / attempt["requirements"]),
                 add_task_init_call=False)
             attempt["id"] = t.id
             persist()  # durable before enqueue; a crash during create is reconciled by the exact name
         s = t.data.script
         require(t.name == name and s.repository == self.cfg["repository"] and s.version_num == self.commit
-                and s.entry_point == "train_model1_v2.py" and not s.diff, "Remote script provenance mismatch")
-        params = {"V2/config_hash": state["config_hash"], "V2/commit": self.commit,
-                  "V2/job": canonical(job), "V2/resume_from": canonical(list(reversed(previous)))}
+                and s.entry_point == script and not s.diff, "Remote script provenance mismatch")
         status = str(t.get_status()).split(".")[-1]
         if status == "created":
             t.set_parameters(params)

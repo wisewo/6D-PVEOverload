@@ -1,6 +1,13 @@
 phase_a_sha: 97c2c61032050418bdbaee0d0273adeb33df7d17
 phase_a_config: bfedaedd5db882bcf41e293e1bc0351d52743d588453e93b0c0081cdb6c232a7
+# device applies to the emergency local executor only.
 device: cpu
+execution:
+  backend: clearml
+  queue: lab-poc
+  parallelism: 18
+  project: 6D-PVEOverload/Post-A
+  branch: post-phase-a
 inference_batch: 512
 phase_b:
   models: [lstm]

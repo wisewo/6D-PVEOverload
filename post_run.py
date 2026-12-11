@@ -1,4 +1,4 @@
-"""Offline post-A controller. Plan/review never start training or contact a queue."""
+"""Gated post-A controller. Preview and review are offline; run dispatches to lab workers."""
 import argparse
 import json
 import platform
@@ -27,6 +27,8 @@ ROOT = Path(__file__).resolve().parent
 
 
 def validate_plan(plan):
+    from post_controller import validate_execution
+    validate_execution(plan)
     require((plan["phase_a_sha"], plan["phase_a_config"]) == (SOURCE,CONFIG_HASH), "Wrong source plan")
     b,c,h = (plan[k] for k in ("phase_b","phase_c","hpo_review"))
     def subset(items, allowed):
@@ -172,11 +174,12 @@ def execute(phase_root, root, reports, plan, caches):
 
 def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action", choices=["plan","review","run"])
+    p.add_argument("action", choices=["plan","dry-run","review","run","resume","local"])
     p.add_argument("--phase-a",type=Path)
     p.add_argument("--plan",type=Path,default=ROOT/"post_plan.yaml")
     p.add_argument("--approved-plan")
     p.add_argument("--dataset-root",type=Path,help="Optional local copy of the pinned ClearML dataset")
+    p.add_argument("--graph",action="store_true",help="Include every node and dependency in the offline dry-run")
     args = p.parse_args(argv)
     plan = yaml.safe_load(args.plan.read_text(encoding="utf-8"))
     validate_plan(plan)
@@ -188,18 +191,56 @@ def main(argv=None):
     if args.action=="plan":
         print(json.dumps(dict(**identity,approval_digest=token),indent=2))
         return
+    from post_dag import build_graph, inventory, source_bindings
+    if args.action=="dry-run":
+        probes = []
+        if args.phase_a and plan["hpo_review"]["run_paired_probe"]:
+            evidence = read_phase(args.phase_a,False)
+            findings = review(evidence,plan["hpo_review"])
+            probes = source_bindings(evidence,findings,plan)[2].values()
+        graph = build_graph(plan,probes=probes)
+        result = dict(**inventory(graph),queue=plan["execution"]["queue"],parallelism=plan["execution"]["parallelism"],
+                      plan_digest=token,source_sha=SOURCE,
+                      dynamic_scopes="all expands on worker training catalog; enabled probes expand on flagged A3 evidence")
+        if args.graph:
+            result["nodes"]=graph
+        print(json.dumps(result,indent=2))
+        return
+    root = ROOT/"post_results"/token
+    approval = root/"approval.json"
+    if args.action=="resume":
+        require(approval.is_file(),"No saved post-A approval")
+        saved = json.loads(approval.read_bytes())
+        require(saved["token"]==token,"Saved approval differs")
+        if args.phase_a:
+            require(args.phase_a.resolve()==Path(saved["source"]),"Approved source path differs")
+        args.phase_a = Path(saved["source"])
     if args.phase_a is None:
         p.error("--phase-a must identify the original run directory")
-    root = ROOT/"post_results"/token
     source = args.phase_a.resolve()
-    require(not source.is_relative_to(root.resolve()) and not root.resolve().is_relative_to(source), "Input/output overlap")
-    if args.action=="run":
-        require(args.approved_plan==token and not git("status","--porcelain"),"Confirmed clean plan revision required")
-    reports = read_phase(source,args.action=="run")
+    require(not source.is_relative_to(root.resolve()) and not root.resolve().is_relative_to(source),"Input/output overlap")
+    if args.action in ("run","resume","local"):
+        require((args.action=="resume" or args.approved_plan==token) and not git("status","--porcelain"),
+                "Confirmed clean plan revision required")
+    reports = read_phase(source,args.action!="review")
     analysis = review(reports,plan["hpo_review"])
     if args.action=="review":
         print(json.dumps(analysis,indent=2,allow_nan=False))
         return
+    if args.action in ("run","resume"):
+        require(args.dataset_root is None,"Distributed workers use the pinned ClearML Dataset")
+        require(git("branch","--show-current")==plan["execution"]["branch"],"Wrong controller checkout")
+        from post_controller import run
+        sources = source_bindings(reports,analysis,plan)
+        root.mkdir(parents=True,exist_ok=True)
+        with FileLock(root/"approval.lock",timeout=0):
+            record = dict(token=token,revision=revision,plan=plan,source=str(source))
+            if approval.exists():
+                require(json.loads(approval.read_bytes())==record,"Saved approval differs")
+            else:
+                atomic_bytes(approval,json_bytes(record))
+        return run(root,plan,revision,token,analysis,sources)
+    root = root/"local"
     root.mkdir(parents=True,exist_ok=True)
     with FileLock(root/"post.lock", timeout=0):
         env = dict(python=platform.python_version(), device=plan["device"],

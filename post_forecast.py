@@ -92,6 +92,34 @@ class Profile:
         self.peak = torch.cuda.max_memory_allocated(self.device) if self.device.type == "cuda" else None
 
 
+class TrainingProfile(Profile):
+    """Accumulate completed work across worker attempts, excluding synchronous checkpoint uploads."""
+    def __init__(self, device, recovery, save):
+        super().__init__(device)
+        self.save = save
+        self.prior = recovery or {}
+        self.recovery = self.prior.get("training_state")
+        self.overhead = 0.
+
+    def snapshot(self, state):
+        if self.save is None:
+            return
+        self.sync()
+        now = time.perf_counter()
+        seconds = self.prior.get("seconds",0.) + now-self.start-self.overhead
+        peak = self.prior.get("peak")
+        if self.device.type=="cuda":
+            peak = max(peak or 0,torch.cuda.max_memory_allocated(self.device))
+        self.save(dict(training_state=state,seconds=seconds,peak=peak))
+        self.overhead += time.perf_counter()-now
+
+    def __exit__(self,*args):
+        super().__exit__(*args)
+        self.seconds += self.prior.get("seconds",0.)-self.overhead
+        if self.peak is not None:
+            self.peak = max(self.peak,self.prior.get("peak") or 0)
+
+
 @torch.inference_mode()
 def measure(net, view, device, batch_size):
     if len(view) == 0:
@@ -130,7 +158,7 @@ def local_ids(cache, selection):
     return selection
 
 
-def train_variant(job, domains, device, directory):
+def train_variant(job, domains, device, directory, recovery=None, save=None):
     seed_all(job["seed"])
     views = [d.view([1,2,3],job["history"],6,job["inputs"],job["targets"],None,job["sample_seed"])
              for d in domains]
@@ -140,9 +168,9 @@ def train_variant(job, domains, device, directory):
                  mean=mean.tolist(), scale=scale.tolist())
     train = JoinedWindows(views)
     tree = job["model"] == "lightgbm"
-    with Profile(device) as profile:
+    with TrainingProfile(device,recovery,save) as profile:
         common = (job, train, None, stats)
-        tail = (None, lambda state: None, lambda *args: None)
+        tail = (profile.recovery, profile.snapshot, lambda *args: None)
         if tree:
             model, steps, trace = train_trees(*common, directory, *tail)
         else:

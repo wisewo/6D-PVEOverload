@@ -77,7 +77,18 @@ def apply_rules(x,rules):
     return result
 
 
-def train(x,cost,rounds=100,threads=4,min_leaf=50,experts=EXPERTS):
+def fit_booster(key, params, dataset, rounds, snapshots=None, save=None):
+    import lightgbm as lgb
+    if snapshots is not None and key in snapshots:
+        return lgb.Booster(model_str=snapshots[key])
+    booster = lgb.train(params,dataset,num_boost_round=rounds)
+    if save is not None:
+        snapshots[key] = booster.model_to_string()
+        save(snapshots)
+    return booster
+
+
+def train(x,cost,rounds=100,threads=4,min_leaf=50,experts=EXPERTS,snapshots=None,save=None):
     """Both learned routers use exactly the same past-only features, labels and fit budget per booster."""
     import lightgbm as lgb
     params = dict(learning_rate=.05,num_leaves=31,min_data_in_leaf=min_leaf,verbosity=-1,
@@ -87,12 +98,12 @@ def train(x,cost,rounds=100,threads=4,min_leaf=50,experts=EXPERTS):
     models = {}
     for r,name in enumerate(RESOURCES):
         label = cost[:,r].argmin(1)
-        models['cls_'+name] = lgb.train(dict(params,objective='multiclass',num_class=len(experts)),
-                            lgb.Dataset(x,label=label,feature_name=FEATURE_NAMES),num_boost_round=rounds)
+        models['cls_'+name] = fit_booster('cls_'+name,dict(params,objective='multiclass',num_class=len(experts)),
+                            lgb.Dataset(x,label=label,feature_name=FEATURE_NAMES),rounds,snapshots,save)
         # Regress expected absolute error in 1e-4 server-capacity units for numerical scaling.
         for m,e in enumerate(experts):
-            models['reg_'+name+'_'+e] = lgb.train(dict(params,objective='regression'),
-                            lgb.Dataset(x,label=cost[:,r,m]*1e4,feature_name=FEATURE_NAMES),num_boost_round=rounds)
+            models['reg_'+name+'_'+e] = fit_booster('reg_'+name+'_'+e,dict(params,objective='regression'),
+                            lgb.Dataset(x,label=cost[:,r,m]*1e4,feature_name=FEATURE_NAMES),rounds,snapshots,save)
     return models
 
 

@@ -1,16 +1,37 @@
 # Phase A 이후 실험 계획
 
-후속 실행의 입력은 Phase A 커밋 `97c2c61032050418bdbaee0d0273adeb33df7d17`과 설정 해시 `bfedaedd5db882bcf41e293e1bc0351d52743d588453e93b0c0081cdb6c232a7`의 로컬 결과 디렉터리다. 별도 worktree의 `post_run.py`가 로컬에서 순차 실행한다. ClearML은 캐시가 필요할 때 완료된 v1.6 Dataset을 읽는 데 사용한다. 후속 실행기는 Worker Queue에 작업을 제출하는 기능이 없다.
+후속 Controller는 개인 PC에서 실행하고 학습, 추론, Oracle, Router, Allocation은 모두 ClearML의 `lab-poc` Worker에서 실행한다. Phase A의 입력은 커밋 `97c2c61032050418bdbaee0d0273adeb33df7d17`과 설정 해시 `bfedaedd5db882bcf41e293e1bc0351d52743d588453e93b0c0081cdb6c232a7`의 기존 결과 디렉터리다.
 
-## 계획 검토와 실행 조건
+## 계획 검토 및 한 번의 승인
 
-`python post_run.py plan`은 `post_plan.yaml`의 실제 값과 현재 후속 커밋으로 계산한 승인 해시를 출력한다. 승인 전에는 CPU 실행, Phase B 대표 모델 LSTM, Phase C 전문가 11개, A4와 같은 세 seed, 추가 HPO 비활성화를 초안으로 둔다. 모델·seed·길이·서버 범위·CPU/CUDA와 HPO 옵션을 계획 파일에서 바꿀 수 있다.
+- `python post_run.py dry-run --graph`는 ClearML에 연결하지 않고 전체 노드, 의존성, CPU/GPU 배치와 승인 해시를 JSON으로 출력한다. `--graph`를 생략하면 작업 수만 확인할 수 있다. `plan`은 승인 대상 설정과 커밋을 출력한다.
+- `python post_run.py review --phase-a "<Phase A 실행 디렉터리>"`는 완료된 A2·A3의 Day 3 근거를 읽는다. 기본 계획은 LSTM, 3개 seed, 전문가 11개, 데이터셋별 첫 적격 서버를 사용한다. 추가 HPO 기본값은 꺼짐이다.
+- Phase A 완료 후 `python post_run.py run --phase-a "<Phase A 실행 디렉터리>" --approved-plan "<확정한 해시>"` 한 번으로 시작한다. 실행기는 360개 Task의 승격 경로와 체크섬, A4 백업, 승인된 커밋과 계획, 원격 브랜치, Dataset과 Queue를 확인한다. 승인은 후속 worktree의 `post_results/<해시>/approval.json`에 저장한다.
+- Controller 재시작 시 `python post_run.py resume`으로 같은 승인을 재사용한다. 별도 계획 파일을 사용했다면 동일한 `--plan`을 지정한다. 계획이나 코드가 바뀌면 다른 실행 디렉터리와 승인 해시가 생성된다.
+- 단위 테스트와 비상 실행용 `local`은 기존 순차 경로를 사용한다. `run`과 같은 Phase A 검증과 승인을 거치며 결과는 `post_results/<해시>/local/`에 저장한다. 로컬 의존성은 `requirements_post.txt`에 있다.
 
-`python post_run.py review --phase-a "<Phase A 실행 디렉터리>"`는 완료된 단계의 Day 3 근거를 JSON으로 출력한다. A2와 A3 완료 전에는 대기 상태를 표시한다. 이후 A1부터 승인된 승격 경로와 결과 파일 해시를 대조한다.
+## 기본 계획의 분산 작업
 
-계획 확정 후에는 같은 worktree에서 한 번의 `python post_run.py run --phase-a "<Phase A 실행 디렉터리>" --approved-plan "<확정한 해시>"`로 후속 전체를 실행한다. 독립 환경의 의존성은 `requirements_post.txt`에 있다. 이미 다운로드해둔 원본 v1.6 Dataset은 `--dataset-root`로 지정할 수 있다. 실행기는 원본 파일 해시와 캐시 manifest를 검증한다.
+| 작업 | CPU | GPU | 선행 산출물 |
+|---|---:|---:|---|
+| 동일 표본 기준선 평가 | 8 | 0 | Phase A cohort 감사 정보 |
+| A4 Day 5 평가 | 6 | 48 | 해당 A4 모델 |
+| Phase B 학습 | 0 | 51 | A4 확정 설정 |
+| Phase B 평가 | 0 | 72 | 해당 B 체크포인트 또는 Global A4 모델 |
+| Phase C 전문가 추론 | 20 | 96 | 해당 전문가의 A4 모델 또는 기준선 |
+| Day 4 Router 및 Allocation 학습 | 12 | 0 | 해당 데이터셋·seed의 Day 4 예측 |
+| Day 5 정책 및 Oracle 평가 | 12 | 0 | 해당 정책 모델과 Day 5 예측 |
+| **합계** | **58** | **267** | **325개** |
 
-run은 깨끗한 후속 커밋, 명시적으로 전달한 계획 해시, 종료된 A1–A4, 정확한 360개 실험과 부모 Task ID, 검증된 모델·보고서, A4 백업을 확인한 뒤에만 데이터를 준비한다. 결과는 후속 worktree의 `post_results/<계획 해시>/`에 저장한다. 잠금과 단위별 영수증으로 같은 계획의 중복 실행을 막으며 재시작할 때 완료 단위의 파일 해시와 실행환경을 확인한다.
+초기에 247개가 실행 가능하다. Controller는 온라인 Worker 수와 계획 상한 18 중 작은 수만큼 제출한다. 각 데이터셋·seed에서 Day 4 예측만 준비되면 정책을 학습하고, 정책별 Day 5 자료가 준비되는 대로 평가한다. 두 기준선의 결정 시점 예측은 같은 데이터셋·날짜의 모든 seed가 공유한다. B에서 서버 선택을 `all`로 바꾸면 Worker가 Day 1–3에서 서버 목록을 확인한 후 해당 데이터셋의 노드를 추가한다. 추가 HPO를 활성화하면 A3 진단 결과에 따라 후보 작업이 추가된다.
+
+## 산출물 전달 및 복구
+
+Worker는 검증된 v1.6 Dataset 캐시를 재사용하고 A4 체크포인트를 원본 ClearML Task의 `forecast`에서 받는다. B 체크포인트, C 예측 배열과 정책 모델도 생산 Task에서 소비 Worker로 직접 전달한다. Controller는 작은 결과 JSON, 최종 모델 백업, Task ID와 체크섬을 수집한다. 대용량 중간 예측 배열은 ClearML에 보관하고 Worker가 읽을 때 파일 바이트의 SHA-256을 검사한다.
+
+`progress.md`와 `progress.json`은 폴링 주기마다 갱신된다. 현재 및 직전 상태 파일, 제출 전 기록한 논리 작업명과 시도 번호, 프로젝트별 정확한 이름 조회가 재시작 시 중복 제출을 막는다. 의존성·체크섬 오류는 후속 제출을 차단한다. 일시적인 Worker 오류에는 최대 두 번의 재시도를 허용한다. 신경망은 완료한 epoch, LightGBM은 출력 head, 정책은 완료한 booster에서 복구한다. 평가·추론은 실패한 노드만 다시 실행한다.
+
+기준선·A4·B·C·선택 HPO 각각의 결과가 모두 검증되면 `backups/`에 해당 ZIP과 상태 사본을 보관한다. 단계 백업 완료 여부는 다른 단계 제출의 선행 조건이 아니다. 최종 보고서와 체크섬은 `published/`에 저장하고 전체 결과는 `backup.zip`으로 보관한다.
 
 ## HPO 진단
 

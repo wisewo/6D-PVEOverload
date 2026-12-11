@@ -140,7 +140,7 @@ def run_node(payload, work, get_cache, artifact, parent_result, recovery=None, s
                 **replay_policy(cfg,parent(fit,"routers"),parent_result(fit),*args,family=a["family"]))
 
 
-def main():
+def main(extension=None):
     from clearml import Task
     from remote_data import download_verified_dataset, get_cache
     from functools import lru_cache
@@ -151,7 +151,10 @@ def main():
     payload = json.loads(params["Post/payload"])
     verify_payload(payload,checkout_sha())
     from post_run import validate_plan
-    validate_plan(payload["plan"])
+    if extension is None:
+        validate_plan(payload["plan"])
+    else:
+        extension.validate_plan(payload["plan"])
     identity = digest(payload)
     require(identity==params["Post/identity"],"Task payload changed")
     dev = payload["node"]["device"]
@@ -175,7 +178,9 @@ def main():
     def artifact(tid,name,sha):
         return download(verified_source(tid),name,sha)
     anchor = payload["binding"].get("anchor")
-    if anchor:
+    if anchor and anchor.get("origin") == "A+3":
+        extension.verify_plus_anchor(task_by_id(anchor["task_id"]), anchor)
+    elif anchor:
         source = task_by_id(anchor["task_id"])
         s = source.get_parameters()
         require((s["V2/commit"],s["V2/config_hash"],json.loads(s["V2/job"]))==(SOURCE,CONFIG_HASH,anchor["job"])
@@ -202,7 +207,10 @@ def main():
             torch.save(dict(identity=identity,state=state),path)
             upload(task,"resume",path)
         caches = lru_cache(maxsize=None)(lambda ds: get_cache(ds,source))
-        result = run_node(payload,work,caches,artifact,parent_result,recovery,save)
+        if extension is None:
+            result = run_node(payload,work,caches,artifact,parent_result,recovery,save)
+        else:
+            result = extension.execute(task, payload,work,caches,artifact,parent_result,recovery,save)
         (work/FILENAMES["result"]).write_bytes(json_bytes(result))
         hashes = {}
         for name in sorted(expected_files(payload["node"]["kind"])):

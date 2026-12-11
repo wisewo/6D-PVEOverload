@@ -115,6 +115,9 @@ def verify_unit(path, r, payload):
                 and ("oracle-mae" in result["forecast"] if a["family"]=="router" else "allocation-cost-9" in result["allocation"]),"Invalid Day 5 policy report")
     elif kind=="probe":
         require(result["train"]["days"]==[1,2] and result["validation"]["days"]==[3],"Invalid probe split")
+    elif kind.startswith(("plus_", "ax_")):
+        from study_worker import validate_result
+        validate_result(kind, result, r, payload)
     return result
 
 
@@ -124,7 +127,7 @@ def install(graph, state):
         state["jobs"].setdefault(key,dict(status="pending",attempts=[]))
 
 
-def tick(root, state, graph, plan, sources, backend, limit, now=None):
+def tick(root, state, graph, plan, sources, backend, limit, now=None, priority=PRIORITY):
     now = time.time() if now is None else now
     jobs = state["jobs"]
     cfg = load_config()
@@ -184,7 +187,7 @@ def tick(root, state, graph, plan, sources, backend, limit, now=None):
     ready = [key for key,n in graph.items() if jobs[key]["status"]=="pending"
              and jobs[key].get("retry_after",0)<=now and all(jobs[p]["status"]=="verified" for p in n["deps"])]
     # Release waiting consumers promptly, ahead of independent roots.
-    ready.sort(key=lambda k:(not graph[k]["deps"], PRIORITY.index(graph[k]["kind"])))
+    ready.sort(key=lambda k:(not graph[k]["deps"], priority.index(graph[k]["kind"])))
     for key in ready[:max(0,capacity)]:
         submit(key)
     return "complete" if all(e["status"]=="verified" for e in jobs.values()) else "running"
@@ -214,11 +217,11 @@ def progress(root,state,graph):
     atomic_bytes(root/"progress.md",("\n".join(lines)+"\n").encode())
 
 
-def backup_stages(root,state,graph):
+def backup_stages(root,state,graph,stages=STAGES):
     folder = root/"backups"
     folder.mkdir(exist_ok=True)
-    for label in sorted({STAGES[n["kind"]] for n in graph.values()}):
-        keys = sorted(k for k,n in graph.items() if STAGES[n["kind"]]==label)
+    for label in sorted({stages[n["kind"]] for n in graph.values()}):
+        keys = sorted(k for k,n in graph.items() if stages[n["kind"]]==label)
         if label in state["finished"] or any(state["jobs"][k]["status"]!="verified" for k in keys):
             continue
         name = folder/(label+".zip")

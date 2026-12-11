@@ -123,6 +123,8 @@ def binding(node, sources):
     anchors,cohorts,probes = sources
     a = node["args"]
     kind, ds = node["kind"],a["dataset"]
+    if "anchor" in a:
+        return dict(anchor=a["anchor"])
     if kind=="baseline" and a["stage"]!="A4":
         return dict(cohort=cohorts[ds,a["stage"]])
     if kind=="probe":

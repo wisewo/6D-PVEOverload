@@ -136,7 +136,7 @@ class WindowView:
 
 
 def phase_views(data, job):
-    final = job["stage"] == "A4"
+    final = job["stage"] in ("A4", "A+3")
     fit, val = ([1, 2, 3], []) if final else ([1, 2], [3])
     if job["fit_days"] != fit or job["val_days"] != val or job["dataset"] != data.name:
         raise ValueError("Job requested an invalid split or dataset")

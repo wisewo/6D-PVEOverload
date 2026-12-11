@@ -79,8 +79,8 @@ def neural_score(net, data, means, scales):
     return score
 
 
-def train_neural(job, train, val, stats, device, recovery, save, log):
-    net = build(job).to(device)
+def train_neural(job, train, val, stats, device, recovery, save, log, factory=build):
+    net = factory(job).to(device)
     p = job["params"]
     optim_cls = {"adam": torch.optim.Adam, "rmsprop": torch.optim.RMSprop}[p.get("optimizer", "adam")]
     opt = optim_cls(net.parameters(), lr=p["lr"])

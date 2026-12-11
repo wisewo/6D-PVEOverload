@@ -59,6 +59,32 @@ def enrich(data,base):
     return data
 
 
+def learning_curves(root,graph,results,refs):
+    curves={}
+    for k,node in graph.items():
+        if node["kind"]=="ax_train":
+            a=node["args"]
+            curves[a["dataset"],a["model"],a["variant"],a["seed"]]=results[k]["trace"]
+    if refs:
+        from hpo import job_key
+        plus=root.parent.parent/"plus"
+        source=Path(json.loads((plus/"checkpoint_manifest.json").read_bytes())["source"])
+        refits={}
+        for f in (plus/"A+3"/"units").glob("*/result.json"):
+            r=json.loads(f.read_bytes())
+            refits[r["task_id"]]=r
+        for ref in refs:
+            j=ref["job"]
+            if j["model"]=="lightgbm":
+                continue
+            r=(json.loads((source/"jobs"/job_key(j)/"metrics.json").read_bytes()) if ref["origin"]=="A4"
+               else refits[ref["task_id"]])
+            require(r["identity"]==ref["identity"] and r["forecast_sha256"]==ref["sha256"]
+                    and r["job"]==j and len(r["trace"])==ref["steps"][0],"Training curve lineage differs")
+            curves[j["dataset"],j["model"],"native",j["seed"]]=r["trace"]
+    return curves
+
+
 def publish(out,root,graph,results,meta,bc):
     import matplotlib
     matplotlib.use("Agg")
@@ -69,6 +95,7 @@ def publish(out,root,graph,results,meta,bc):
     statistical,chars,norm,arch=[],[],[],[]
     feature_reports=[]
     type_metrics=[]
+    curves=learning_curves(root,graph,results,meta.get("checkpoints",[]))
     with (out/"workload_model_performance.csv").open("w",encoding="utf-8",newline="") as f:
         fields=("dataset model variant stratum aggregation resource horizon windows tasks servers seed mae rmse "
                 "best_frequency oracle_mae mae_seed_sd rmse_seed_sd best_frequency_seed_sd oracle_mae_seed_sd "
@@ -88,7 +115,13 @@ def publish(out,root,graph,results,meta,bc):
                 if node["kind"]=="ax_analysis":
                     paths[a["seed"]]=root/"units"/k/"tables.zip"
                 if node["kind"]=="ax_predict":
-                    costs[a["model"],a["variant"],a["seed"]]=r
+                    cost=dict(r)
+                    trace=curves.get((ds,a["model"],a["variant"],a["seed"]))
+                    if trace:
+                        loss=[step["train_mse"] for step in trace]
+                        cost.update(epochs=len(loss),initial_train_mse=loss[0],final_train_mse=loss[-1],
+                                    last_epoch_mse_change=loss[-1]-loss[-2] if len(loss)>1 else None)
+                    costs[a["model"],a["variant"],a["seed"]]=cost
                 if node["kind"]=="ax_features":
                     feature_reports.append(r)
                     for feature,counts in r["counts"].items():
@@ -111,11 +144,12 @@ def publish(out,root,graph,results,meta,bc):
                 m,v=row["model"],row["variant"]
                 data=dict(row)
                 for field in ("training_seconds","training_peak_gpu_bytes","inference_seconds",
-                              "inference_peak_gpu_bytes","updates","torch_parameters","tree_leaf_values"):
+                              "inference_peak_gpu_bytes","updates","torch_parameters","tree_leaf_values","epochs",
+                              "initial_train_mse","final_train_mse","last_epoch_mse_change"):
                     vals=[costs[m,v,s][field] for s in SEEDS if (m,v,s) in costs and
-                          costs[m,v,s][field] is not None]
+                          costs[m,v,s].get(field) is not None]
                     rec=costs.get((m,v,int(row["seed"]))) if row["seed"]!="mean" else None
-                    data[field]=rec[field] if rec else mean(vals) if vals else None
+                    data[field]=rec.get(field) if rec else mean(vals) if vals else None
                 if m in NORM and v in ("native","norm_toggle"):
                     norm.append(dict(data,on=(m in NATIVE_ON)==(v=="native")))
                 if any(v in pair for pair in PAIRS.get(m,[])):
@@ -143,7 +177,8 @@ def publish(out,root,graph,results,meta,bc):
                              f"{fmt(r['low'])} ~ {fmt(r['high'])} | {fmt(r['p_holm'])} |")
     (out/"HYPOTHESIS_RESULTS.md").write_text("\n".join(lines)+"\n",encoding="utf-8")
     lines=["# 워크로드 분석","","유형은 각 데이터셋 Day 1–3 입력 창 분포에서 정했다. 유형 규칙은 겹칠 때 "
-           "간헐형, 급변형, 추세형, 반복형, 안정형 순서로 적용한다. 반복 점수는 3·6·12시점 양의 자기상관이다. "
+           "양쪽이 계속 0인 비활성형, 간헐형, 급변형, 추세형, 반복형, 안정형 순서로 적용한다. "
+           "간헐형은 한 자원 이상에서 0과 양수 사이 전환이 발생하고 그 빈도가 학습 상위 구간에 들어간 창이다. 반복 점수는 3·6·12시점 양의 자기상관이다. "
            "교차상관의 양의 lag는 CPU가 메모리보다 먼저 관측됨을 뜻한다. 상수 입력의 상관은 미정이다.",
            "","| 데이터셋 | 유형 | Day 5 창 |","|---|---|---:|"]
     from ax_features import TYPES
@@ -177,6 +212,8 @@ def publish(out,root,graph,results,meta,bc):
         "파라미터 수와 시간·메모리는 두 ablation CSV에 있다. 과거 A4 시간과 메모리 미기록 값은 빈칸이다. "
         "A+ 재학습 시간에는 데이터 준비와 체크포인트 검증이 포함된다. A-X 학습 시간에는 최적화와 입력 staging이 포함된다. "
         "추론 시간은 전송·모델·CPU 반환을 동기화해 측정한다. Worker별 GPU와 패키지 정보는 manifest에 있다.",
+        "두 ablation CSV의 initial_train_mse, final_train_mse, last_epoch_mse_change는 고정 예산 안에서의 "
+        "최적화 경과를 나타낸다. 마지막 MSE가 감소하더라도 추가 epoch의 Day 5 이득은 여기서 추정할 수 없다.",
         "Patch 공통 head도 토큰 수, 위치 임베딩, FLOP와 수용영역은 다르다. "
         "채널 결합 대조는 동일한 개수의 활성 계수를 갖지만 비선형 기저의 입력이 다르다. "
         "TSMixer time-only의 공동 LayerNorm은 변수 정보를 전달한다. "

@@ -95,6 +95,20 @@ def test_training_and_thresholds_ignore_future(tmp_path):
         train(bad,d,tmp_path,torch.device("cpu"),None,None)
 
 
+def test_distinguish_idle_windows_from_intermittent_use(tmp_path):
+    from ax_features import TYPES,classify,descriptors
+    data=source(tmp_path/"alibaba","alibaba")
+    rules=fit_rules(data)
+    x=np.zeros((3,24,2))
+    x[1,:,0]=.5
+    x[2,::2,0]=.5
+    features=descriptors(x,rules["mean"],rules["scale"],rules["spike_threshold"])
+    code=classify(features,rules)["type"]
+    assert code[0]==TYPES.index("idle") and code[1]!=TYPES.index("intermittent")
+    assert code[2]==TYPES.index("intermittent")
+    assert features["cpu_switch_frequency"].tolist()==[0.,0.,1.]
+
+
 def test_three_seed_report_and_bc_gate(tmp_path):
     from study_plan import DOMAINS
     graph,results={},{}
@@ -138,6 +152,26 @@ def test_three_seed_report_and_bc_gate(tmp_path):
     with (out/"normalization_ablation.csv").open(encoding="utf-8-sig") as f:
         rows=list(csv.DictReader(f))
     assert sum(r["seed"]!="mean" for r in rows)==60 and all(float(r["mae"])==0 for r in rows)
+
+
+def test_report_uses_only_corresponding_frozen_learning_curve(tmp_path):
+    from ax_report import learning_curves
+    from hpo import job_key
+    plus=tmp_path/"plus"
+    plus.mkdir()
+    original=tmp_path/"original"
+    (plus/"checkpoint_manifest.json").write_text(json.dumps(dict(source=str(original))))
+    j=dict(job("lstm"),stage="A4",candidate="c00")
+    ref=dict(job=j,origin="A4",task_id="a4",identity="old",sha256="f"*64,steps=[1])
+    dest=original/"jobs"/job_key(j)
+    dest.mkdir(parents=True)
+    trace=[dict(step=1,train_mse=.7)]
+    (dest/"metrics.json").write_text(json.dumps(dict(job=j,identity="old",trace=trace,forecast_sha256="f"*64)))
+    root=tmp_path/"ax"/"evaluation"
+    curves=learning_curves(root,{}, {},[ref])
+    assert curves["alibaba","lstm","native",SEEDS[0]]==trace
+    with pytest.raises(ValueError,match="lineage"):
+        learning_curves(root,{}, {},[dict(ref,steps=[2])])
 
 
 def test_cluster_pairing_and_correction():

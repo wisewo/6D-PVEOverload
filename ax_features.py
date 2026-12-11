@@ -9,7 +9,7 @@ from data_pipeline import DAY, FEATURES
 from study_plan import PAIR
 
 COLS = [FEATURES.index(k) for k in PAIR]
-TYPES = ["other","stable","repeating","trending","bursty","intermittent"]
+TYPES = ["other","stable","repeating","trending","bursty","intermittent","idle"]
 
 
 def histories(data, starts):
@@ -37,8 +37,15 @@ def descriptors(x,mean,scale,spikes):
     t=np.arange(24)-11.5
     slopes=np.einsum("btc,t->bc",x,t)/np.dot(t,t)
     repeat=[]
+    transitions=[]
     for c,name in enumerate(("cpu","mem")):
         z=x[:,:,c]
+        active=z>0
+        switching=(active[:,1:]!=active[:,:-1]).mean(1)
+        transitions.append(switching)
+        features[f"{name}_active_fraction"]=active.mean(1)
+        features[f"{name}_switch_frequency"]=switching
+        features[f"{name}_signed_change"]=z[:,-1]-z[:,0]
         lags=[corr(z[:,:-k],z[:,k:]) for k in (1,3,6,12)]
         for k,v in zip((1,3,6,12),lags):
             features[f"{name}_acf{k}"]=v
@@ -61,6 +68,7 @@ def descriptors(x,mean,scale,spikes):
     features["trend_strength"]=(np.abs(slopes)*23/scale).mean(1)
     features["repeat_strength"]=finite_max(repeat)
     features["spike_frequency"]=((delta>spikes).mean(1)).max(1)
+    features["switch_frequency"]=np.maximum(*transitions)
     features["zero_fraction"]=(x==0).mean(1).max(1)
     return features
 
@@ -92,8 +100,9 @@ def classify(values,rules):
         bins[k]=codes
     kind=np.zeros(len(codes),dtype=np.uint8)
     kind[bins["volatility"]==0]=1
-    for i,k in enumerate(("repeat_strength","trend_strength","spike_frequency","zero_fraction"),2):
+    for i,k in enumerate(("repeat_strength","trend_strength","spike_frequency","switch_frequency"),2):
         kind[(bins[k]==2)&(values[k]>0)]=i
+    kind[(values["cpu_zero"]==1)&(values["mem_zero"]==1)]=TYPES.index("idle")
     bins["type"]=kind
     return bins
 
@@ -150,4 +159,4 @@ def make_features(data,view,dest):
     np.savez_compressed(dest,**bins)
     return dict(dataset=data.name,cohort=view.audit,rules=rules,task_statistics=task_stats,
                 moments={k:v.tolist() for k,v in moments.items()},
-                counts={k:np.bincount(v,minlength=6 if k=="type" else 4).tolist() for k,v in bins.items()})
+                counts={k:np.bincount(v,minlength=len(TYPES) if k=="type" else 4).tolist() for k,v in bins.items()})

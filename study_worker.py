@@ -42,6 +42,15 @@ def validate_result(kind, result, receipt, payload):
     elif kind=="plus_baseline":
         require(result["audit"]["days"]==[3] and set(result["scores"])=={"persistence","moving_average"},
                 "Incomplete Day 3 baseline")
+    elif kind=="bc_local":
+        require(result["servers"]==a["servers"] and len(result["rows"])==len(a["servers"]),
+                "Incomplete local server batch")
+        for server,(local,global_) in zip(a["servers"],result["rows"],strict=True):
+            require(local["server"]==global_["server"]==server and local["cohort"]==global_["cohort"]
+                    and local["train_count"]>0 and global_["updates"]>0,"Local/global cohort mismatch")
+    elif kind=="bc_pool":
+        require(result["train_count"]==payload["binding"]["anchor"]["train_count"] and result["trace"],
+                "Matched pooled training count differs")
     elif kind.startswith("ax_"):
         require(result["dataset"]==a["dataset"],"A-X dataset mismatch")
         if kind=="ax_predict":
@@ -58,13 +67,19 @@ def execute(task,payload,work,caches,artifact,parent_result,recovery,save):
     kind = payload["node"]["kind"]
     dev = torch.device(payload["node"]["device"])
     ds = a["dataset"]
+    if kind in ("bc_local","bc_pool"):
+        from bc_from_plus import worker
+        return worker(payload,work,caches,artifact,recovery,save)
+    if kind.startswith(("b_","c_")):
+        from post_worker import run_node
+        return run_node(payload,work,caches,artifact,parent_result,recovery,save)
     if kind=="plus_baseline":
         data = PhaseData(caches(ds))
         cap = 65536 if a["stage"]=="A+1" else None
         view = data.view([3],24,6,PAIR,PAIR,cap,load_config()["sample_seed"])
         scores = {m:measure(build(dict(model=m,history=24,horizon=6,inputs=PAIR,targets=PAIR)),view,
                             "cpu",2048) for m in ("persistence","moving_average")}
-        return dict(audit=view.audit,scores=scores)
+        return dict(dataset=ds,audit=view.audit,scores=scores)
     if kind in ("plus_smoke","plus_search","plus_confirm","plus_refit"):
         from post_forecast import TrainingProfile
         with TrainingProfile(dev,recovery,save) as prof:

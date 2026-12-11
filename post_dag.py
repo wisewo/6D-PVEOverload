@@ -129,6 +129,6 @@ def binding(node, sources):
         return dict(cohort=cohorts[ds,a["stage"]])
     if kind=="probe":
         return dict(job=probes[ds,a["model"],a["seed"],a["candidate"]])
-    if kind in ("a4_score","b_fit","b_score","c_predict") and a["model"] not in BASELINES:
+    if kind in ("a4_score","b_fit","b_score","c_predict","bc_pool","bc_local") and a["model"] not in BASELINES:
         return dict(anchor=anchors[ds,a["model"],a["seed"]])
     return {}

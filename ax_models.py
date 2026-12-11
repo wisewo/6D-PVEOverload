@@ -18,7 +18,10 @@ class ControlledForecast(nn.Module):
         self.net = net = build(job)
         self.normalize = (self.name in NATIVE_ON) != (variant=="norm_toggle")
         if variant in ("point_pool","patch_pool"):
-            net.head = nn.Linear(net.embed.out_features,job["horizon"])
+            # Token counts change RNG consumption in the original flattened head.
+            with torch.random.fork_rng(devices=[]):
+                torch.random.default_generator.manual_seed(job["seed"])
+                net.head = nn.Linear(net.embed.out_features,job["horizon"])
         if variant in ("channel_mix","channel_control"):
             # Two active coefficients and a bias per channel in both arms.
             self.weight = nn.Parameter(torch.zeros(2,2))

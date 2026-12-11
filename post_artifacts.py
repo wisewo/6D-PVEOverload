@@ -9,11 +9,11 @@ from dataset_smoke import DATASET_ID
 from hpo import digest
 
 FILENAMES = {"result":"result.json","forecast":"forecast.pt","routers":"routers.zip",
-             "predictions":"predictions.npy","receipt":"receipt.json","resume":"resume.pt","features":"features.npz","tables":"tables.zip"}
+             "predictions":"predictions.npy","receipt":"receipt.json","resume":"resume.pt","features":"features.npz","tables":"tables.zip","locals":"locals.zip"}
 
 
 def expected_files(kind):
-    extra = {"ax_features":"features", "ax_analysis":"tables", "ax_predict":"predictions", "ax_train":"forecast",
+    extra = {"bc_pool":"forecast","bc_local":"locals","ax_features":"features", "ax_analysis":"tables", "ax_predict":"predictions", "ax_train":"forecast",
              "plus_search":"forecast", "plus_confirm":"forecast", "plus_refit":"forecast", "b_fit":"forecast", "c_fit":"routers", "c_predict":"predictions"}.get(kind)
     return {"result", extra} if extra else {"result"}
 

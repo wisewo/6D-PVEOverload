@@ -141,6 +141,7 @@ def ax_graph(refs):
     for ds in DOMAINS:
         feature = add(graph,"ax_features","cpu",dataset=ds)
         bases = [add(graph,"ax_predict","cpu",dataset=ds,model=m,seed=None,variant="native") for m in BASELINES]
+        analyses = []
         for seed in SEEDS:
             preds = list(bases)
             for model in LEARNED:
@@ -149,6 +150,7 @@ def ax_graph(refs):
                     args = dict(dataset=ds,model=model,seed=seed,variant=variant,anchor=ref)
                     fit = [] if variant=="native" else [add(graph,"ax_train","cuda",**args)]
                     preds.append(add(graph,"ax_predict",placement(model),fit,**args))
-            add(graph,"ax_analysis","cpu",[feature,*preds],dataset=ds,seed=seed)
+            analyses.append(add(graph,"ax_analysis","cpu",[feature,*preds],dataset=ds,seed=seed))
+        add(graph,"ax_compare","cpu",analyses,dataset=ds)
     validate_graph(graph)
     return graph

@@ -158,10 +158,10 @@ def local_ids(cache, selection):
     return selection
 
 
-def train_variant(job, domains, device, directory, recovery=None, save=None):
+def train_variant(job, domains, device, directory, recovery=None, save=None, caps=None):
     seed_all(job["seed"])
-    views = [d.view([1,2,3],job["history"],6,job["inputs"],job["targets"],None,job["sample_seed"])
-             for d in domains]
+    views = [d.view([1,2,3],job["history"],6,job["inputs"],job["targets"],cap,job["sample_seed"])
+             for d,cap in zip(domains,caps or [None]*len(domains),strict=True)]
     summaries = [d.moments([1,2,3]) for d in domains]
     mean, scale = pooled_stats([{"stats": s} for s in summaries])
     stats = dict(days=[1,2,3], rows=sum(s["rows"] for s in summaries), features=list(FEATURES),

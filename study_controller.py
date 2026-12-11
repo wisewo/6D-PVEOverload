@@ -37,7 +37,7 @@ def freeze(root,name,value):
     return dest
 
 
-def stage(root,name,graph,identity,plan,backend):
+def stage(root,name,graph,identity,plan,backend,sources=SOURCES):
     folder = root/name
     folder.mkdir(exist_ok=True,parents=True)
     freeze(folder,"graph.json",graph)
@@ -45,9 +45,10 @@ def stage(root,name,graph,identity,plan,backend):
     install(graph,state)
     for k,e in state["jobs"].items():
         if e["status"]=="verified":
-            verify_unit(folder/"units"/k,e["receipt"],payload_for(k,graph,state,plan,SOURCES))
+            verify_unit(folder/"units"/k,e["receipt"],payload_for(k,graph,state,plan,sources))
     for label,sha in state.get("backup_hashes",{}).items():
         require(file_sha256(folder/"backups"/(label+".zip"))==sha,"Damaged stage backup")
+    priority=tuple(dict.fromkeys((*ORDER,*(n["kind"] for n in graph.values()))))
     check_at = 0
     while any(e["status"]!="verified" for e in state["jobs"].values()):
         require(not state["halt"],str(state["halt"]))
@@ -55,7 +56,7 @@ def stage(root,name,graph,identity,plan,backend):
             if time.monotonic()>=check_at:
                 state["preflight"]=backend.preflight()
                 check_at=time.monotonic()+300
-            status=tick(folder,state,graph,plan,SOURCES,backend,min(18,len(state["preflight"]["workers"])),priority=ORDER)
+            status=tick(folder,state,graph,plan,sources,backend,min(18,len(state["preflight"]["workers"])),priority=priority)
         except Exception as exc:
             if not transient(str(exc)) and str(exc)!="No workers listening on the lab queue":
                 raise
@@ -63,6 +64,8 @@ def stage(root,name,graph,identity,plan,backend):
             time.sleep(30)
             continue
         progress(folder,state,graph)
+        if name=="evaluation":
+            backup_stages(folder,state,graph,{n["kind"]:n["kind"] for n in graph.values()})
         if status=="halted":
             raise RuntimeError(state["halt"])
         if status!="complete":
@@ -81,7 +84,7 @@ def check_cohorts(results):
         require(sigs.setdefault(ds,r["audit"])==r["audit"],"Paired HPO cohorts differ")
     for r in results.values():
         if "scores" in r:
-            require(any(r["audit"]==s["validation"] for s in sigs.values()),"Day 3 baseline cohort mismatch")
+            require((r["audit"]==sigs[r["dataset"]]["validation"] if "dataset" in r else any(r["audit"]==s["validation"] for s in sigs.values())),"Day 3 baseline cohort mismatch")
 
 
 def smoke_graph(original):
@@ -101,6 +104,10 @@ def session(root,plan):
             "Launch requires the clean dedicated study branch")
     remote=git("ls-remote","--heads","origin",BRANCH).split()
     require(remote and remote[0]==rev,"Worker branch is not at the controller revision")
+    if (root/"run.json").exists():
+        pinned=json.loads((root/"run.json").read_bytes())["revision"]
+        git("merge-base","--is-ancestor",pinned,rev)
+        rev=pinned
     token=digest(dict(revision=rev,plan=plan))
     identity=dict(revision=rev,token=token,dataset_id=DATASET_ID)
     root.mkdir(parents=True,exist_ok=True)

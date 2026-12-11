@@ -1,5 +1,7 @@
 # Phase A 이후 실험 계획
 
+A+ 추가 HPO, A-X 설명 실험 및 A+ 체크포인트 기반 B·C 승인 경로는 [별도 실행 계획](PHASE_PLUS_AX.md)에 기술한다. 아래 표는 기존 A4 기반 계획의 작업 수다.
+
 후속 Controller는 개인 PC에서 실행하고 학습, 추론, Oracle, Router, Allocation은 모두 ClearML의 `lab-poc` Worker에서 실행한다. Phase A의 입력은 커밋 `97c2c61032050418bdbaee0d0273adeb33df7d17`과 설정 해시 `bfedaedd5db882bcf41e293e1bc0351d52743d588453e93b0c0081cdb6c232a7`의 기존 결과 디렉터리다.
 
 ## 계획 검토 및 한 번의 승인

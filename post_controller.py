@@ -115,7 +115,7 @@ def verify_unit(path, r, payload):
                 and ("oracle-mae" in result["forecast"] if a["family"]=="router" else "allocation-cost-9" in result["allocation"]),"Invalid Day 5 policy report")
     elif kind=="probe":
         require(result["train"]["days"]==[1,2] and result["validation"]["days"]==[3],"Invalid probe split")
-    elif kind.startswith(("plus_", "ax_")):
+    elif kind.startswith(("plus_", "ax_", "bc_")):
         from study_worker import validate_result
         validate_result(kind, result, r, payload)
     return result

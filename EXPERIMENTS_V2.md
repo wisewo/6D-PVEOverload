@@ -44,6 +44,8 @@ Controller는 생성 전 의도와 enqueue 전 Task ID를 디스크에 기록한
 
 각 run에는 원자적으로 갱신한 상태와 이전 상태, 설정 사본, 작업별 metrics JSON 및 모델, 집계 CSV, 보고서와 단계별 ZIP이 있다. ZIP은 상태·설정·보고서를 보관한다. 모델은 SHA-256과 함께 로컬 작업 폴더와 원격 ClearML artifact에 저장된다. 다음 단계 직전 로컬 파일을 다시 검증한다. 다른 SHA 또는 다른 설정의 결과는 별도 run으로 수집된다.
 
+Windows Agent의 pip wheel 캐시 디코더에서 관측된 `msgpack/MemoryError`는 설치 단계의 자원 부족으로 진단한다. 이 오류에는 90초부터 재시도 간격을 두고 v1 가상환경 캐시 키를 사용한다. 실행 전 두 경로 모두 `requirements_v2.txt`의 모든 패키지 버전을 검사한다. GPU 메모리 부족과 패키지 버전 불일치는 실험을 중단한다.
+
 ## 후속 연구 인터페이스
 
 - `PhaseData.view(days, history, horizon, inputs, targets, cap, seed)`에서 입력 길이·변수·목표를 정한다. 학습일·검증일을 구분하고 `PhaseData(cache, server=...)`로 서버별 모형을 구성한다. 시계열 단변량 모델은 목표 채널을 입력에 포함한다.

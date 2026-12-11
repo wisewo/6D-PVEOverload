@@ -12,7 +12,7 @@ import zipfile
 from pathlib import Path
 
 from data_pipeline import EXPECTED, FEATURES, file_sha256
-from hpo import digest
+from hpo import digest, package_pins
 
 
 def atomic_bytes(path, data):
@@ -67,6 +67,7 @@ def validate(report, job, run, task_id):
     require(isinstance(trace, list) and trace, "Missing optimization trace")
     require(report["replay_shape"] == [min(8, audit["train"]["count"]), h, t], "Missing checkpoint replay")
     runtime = report["runtime"]
+    require(report["packages"] == package_pins(), "Worker package versions differ from the pinned environment")
     require(runtime["worker"] and (runtime["device"] == "cpu" if tree else
             runtime["device"].startswith("cuda") and runtime["gpu"]), "Wrong training device")
     require(re.fullmatch("[0-9a-f]{64}", report["forecast_sha256"]), "Missing forecast checksum")

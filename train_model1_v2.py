@@ -7,6 +7,7 @@ import os
 import random
 import socket
 import tempfile
+from importlib.metadata import version
 from pathlib import Path
 
 os.environ.setdefault("CUBLAS_WORKSPACE_CONFIG", ":4096:8")
@@ -17,7 +18,7 @@ import torch
 from data_pipeline import file_sha256
 from data_v2 import PhaseData, phase_views
 from dataset_smoke import DATASET_ID
-from hpo import candidates, digest, load_config
+from hpo import candidates, digest, load_config, package_pins
 from model1 import Metrics
 from model_registry import DirectTrees, PhysicalForecast, build, load_forecast
 from repo_smoke import checkout_sha
@@ -250,6 +251,16 @@ def upload(task, key, path):
         raise RuntimeError("Artifact upload failed: " + key)
 
 
+def verified_environment():
+    """Both the fresh install and a restored v1 environment must satisfy every v2 pin."""
+    actual = {}
+    for package, required in package_pins().items():
+        actual[package] = version(package)
+        if actual[package] != required:
+            raise RuntimeError(f"Dependency mismatch for {package}: {actual[package]} != {required}")
+    return actual
+
+
 def main():
     from clearml import Task
     from remote_data import download_verified_dataset, get_cache
@@ -267,6 +278,7 @@ def main():
     if device.type == "cuda" and not torch.cuda.is_available():
         raise RuntimeError("CUDA is required for a neural worker")
     torch.set_num_threads(min(4, os.cpu_count() or 1))
+    environment = verified_environment()
     print("PHASE_A_START", commit, task.id, job["stage"], job["model"], job["dataset"], flush=True)
     data = PhaseData(get_cache(job["dataset"], download_verified_dataset()))
     with tempfile.TemporaryDirectory() as tmp:
@@ -290,6 +302,7 @@ def main():
             print("STEP", step, "mse", mse, "day3_mae", score, flush=True)
 
         forecast, report = fit(job, data, directory, commit, conf, task.id, device, recovery, save, log)
+        report["packages"] = environment
         upload(task, "forecast", forecast)
         metrics = directory / "metrics.json"
         metrics.write_text(json.dumps(report, indent=2, allow_nan=False), encoding="utf-8")

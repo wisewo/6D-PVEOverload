@@ -36,6 +36,15 @@ def transient(message):
     return any(s in message for s in TRANSPORT) and not any(s in message for s in PERMANENT)
 
 
+def worker_failure(details):
+    """Distinguish pip 22's Windows cache decoder failure from a model or package error."""
+    text = details.lower().replace("\\", "/")
+    if ("memoryerror" in text and "pip/_vendor/msgpack" in text
+            and "installing pip requirements failed" in text and "no matching distribution" not in text):
+        return "pip-wheel-cache-memory"
+    return "transport" if transient(details) else "permanent"
+
+
 def git(*args):
     return subprocess.check_output(["git", "-C", str(ROOT), *args], text=True, timeout=90).strip()
 
@@ -105,7 +114,7 @@ class ClearMLBackend:
             t = matches[0] if matches else self.Task.create(
                 project_name=self.cfg["project"], task_name=name, task_type=self.Task.TaskTypes.training,
                 repo=self.cfg["repository"], branch=self.cfg["branch"], commit=self.commit,
-                script="train_model1_v2.py", working_directory=".", requirements_file=str(ROOT / "requirements_v2.txt"),
+                script="train_model1_v2.py", working_directory=".", requirements_file=str(ROOT / attempt["requirements"]),
                 add_task_init_call=False)
             attempt["id"] = t.id
             persist()  # durable before enqueue; a crash during create is reconciled by the exact name
@@ -184,7 +193,9 @@ def submit(entry, backend, state, persist):
     if entry["status"] == "pending":
         number = len(entry["attempts"]) + 1
         name = f"v2-{state['commit'][:12]}-{state['config_hash'][:8]}-{key}-r{number}"
-        entry["attempts"].append(dict(name=name, id=None))
+        legacy_cache = any(a.get("failure") == "pip-wheel-cache-memory" for a in entry["attempts"])
+        requirements = "requirements.txt" if legacy_cache else "requirements_v2.txt"
+        entry["attempts"].append(dict(name=name, id=None, requirements=requirements))
         entry["status"] = "submitting"
         persist()
     attempt = entry["attempts"][-1]
@@ -223,10 +234,13 @@ def tick(cfg, root, state, backend):
             changed = True
         elif status in FAILURES:
             details = backend.failure(task_id, reason)
-            retry = transient(details) and len(e["attempts"]) <= cfg["max_retries"] and not state["halt"]
-            e["attempts"][-1].update(terminal=status, transient=transient(details))
+            failure = worker_failure(details)
+            retry = failure != "permanent" and len(e["attempts"]) <= cfg["max_retries"] and not state["halt"]
+            e["attempts"][-1].update(terminal=status, failure=failure, reason=reason.strip())
             e["status"] = "pending" if retry else "failed"
-            if not retry:
+            if retry:
+                e["retry_after"] = time.time() + cfg["retry_delay_seconds"] * len(e["attempts"])
+            else:
                 state["halt"] = f"{key} {status} ({task_id}). {reason.strip() or 'See ClearML console.'}"
             print("RETRY" if retry else "HALT", key, task_id, flush=True)
             changed = True
@@ -253,7 +267,7 @@ def tick(cfg, root, state, backend):
             return "complete"
         entries = list(state["jobs"].values())
     slots = min(cfg["parallelism"], len(state["preflight"]["workers"])) - sum(e["status"] in ACTIVE for e in entries)
-    for e in (e for e in entries if e["status"] == "pending"):
+    for e in (e for e in entries if e["status"] == "pending" and e.get("retry_after", 0) <= time.time()):
         if slots <= 0:
             break
         submit(e, backend, state, persist)

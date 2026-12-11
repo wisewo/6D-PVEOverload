@@ -11,10 +11,10 @@ import torch
 from collect_results import collect, validate, same_cohort
 from data_pipeline import DAY, FEATURES, iter_sample_starts
 from data_v2 import PhaseData, phase_views
-from hpo import COUNTS, candidates, digest, job_key, load_config, make_stage
+from hpo import COUNTS, candidates, job_key, load_config, make_stage, package_pins
 from model1 import build_model
 from model_registry import MODELS, build, load_forecast
-from orchestrator import checkpoint, open_state, submit, tick, transient
+from orchestrator import checkpoint, open_state, submit, tick, transient, worker_failure
 from train_model1_v2 import fit
 
 
@@ -155,6 +155,7 @@ class PhaseATests(unittest.TestCase):
             data = cache(root)
             j = dict(job("lightgbm"), train_cap=96, val_cap=36, tree_threads=1)
             path, r = fit(j, data, root, "abc", "conf", "task", torch.device("cpu"))
+            r["packages"] = package_pins()
             run = dict(commit="abc", config_hash="conf", dataset_id=r["dataset_id"], cohorts={})
             raw = root / "metrics.json"
             raw.write_text(json.dumps(r))
@@ -203,9 +204,14 @@ class PhaseATests(unittest.TestCase):
         self.assertFalse(transient("connection reset, No matching distribution found"))
 
     def test_new_attempt_uses_last_checkpoint(self):
-        entry = dict(job=job(), status="pending", attempts=[{"id":"previous","name":"attempt1"}])
+        entry = dict(job=job(), status="pending", attempts=[{"id":"previous","name":"attempt1",
+                                                            "failure":"pip-wheel-cache-memory"}])
         fake = Mock()
         fake.reconcile.return_value = "queued"
         submit(entry, fake, {"commit":"a"*40,"config_hash":"f"*64}, lambda: None)
         self.assertEqual(len(entry["attempts"]), 2)
         self.assertEqual(fake.reconcile.call_args.args[3], ["previous"])
+        self.assertEqual(entry["attempts"][-1]["requirements"], "requirements.txt")
+        self.assertEqual(worker_failure("pip/_vendor/msgpack/fallback.py\nMemoryError\n"
+                                        "ERROR: installing pip requirements failed"), "pip-wheel-cache-memory")
+        self.assertEqual(worker_failure("MemoryError in training"), "permanent")

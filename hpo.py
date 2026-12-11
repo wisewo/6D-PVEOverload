@@ -25,6 +25,11 @@ def digest(value):
     return hashlib.sha256(canonical(value).encode()).hexdigest()
 
 
+def package_pins():
+    lines = CONFIG.with_name("requirements_v2.txt").read_text(encoding="utf-8").splitlines()
+    return dict(line.split("==", 1) for line in lines if "==" in line)
+
+
 def load_config():
     cfg = yaml.safe_load(CONFIG.read_text(encoding="utf-8"))
     if (set(cfg["models"]) != set(LEARNED) or cfg["datasets"] != ["alibaba", "borg"]

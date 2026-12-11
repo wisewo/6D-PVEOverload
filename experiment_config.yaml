@@ -9,6 +9,7 @@ queue: lab-poc
 parallelism: 18
 poll_seconds: 20
 max_retries: 2
+retry_delay_seconds: 90
 history: 24
 horizon: 6
 inputs: [cpu_mean, mem_mean]

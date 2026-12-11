@@ -14,7 +14,7 @@ def context(x,d):
 
 
 def requests(p):
-    return np.stack([p[i].max(1)*(1+g) for i in range(len(EXPERTS)) for g in MARGINS])
+    return np.stack([p[i].max(1)*(1+g) for i in range(len(p)) for g in MARGINS])
 
 
 def targets(req,d,keep):
@@ -28,16 +28,16 @@ def targets(req,d,keep):
     return result
 
 
-def train(x,y,rounds=100,threads=4,min_leaf=50):
+def train(x,y,rounds=100,threads=4,min_leaf=50,experts=EXPERTS):
     import lightgbm as lgb
     n = len(x)
-    if y.shape != (len(ACTIONS),n,2,2) or not np.isfinite(y).all():
+    if y.shape != (len(experts)*len(MARGINS),n,2,2) or not np.isfinite(y).all():
         raise ValueError('Invalid cost targets')
     a = np.column_stack([np.tile(x,(len(MARGINS),1)),np.repeat(MARGINS,n)]).astype(np.float32)
     params = dict(objective='regression',learning_rate=.05,num_leaves=31,min_data_in_leaf=min_leaf,
                   verbosity=-1,num_threads=threads,deterministic=True,force_col_wise=True,seed=20261209)
     models = {}
-    for m,expert in enumerate(EXPERTS):
+    for m,expert in enumerate(experts):
         sl = slice(m*len(MARGINS),(m+1)*len(MARGINS))
         for r,name in enumerate(RESOURCES):
             for k,metric in enumerate(('shortage','waste')):
@@ -47,10 +47,11 @@ def train(x,y,rounds=100,threads=4,min_leaf=50):
     return models
 
 
-def route(x,models,threads=4):
+def route(x,models,threads=4,experts=EXPERTS):
     n=len(x)
-    risk=np.empty((len(ACTIONS),n,2,2),np.float32)
-    for i,(expert,margin) in enumerate(ACTIONS):
+    risk=np.empty((len(experts)*len(MARGINS),n,2,2),np.float32)
+    actions = [(e, margin) for e in experts for margin in MARGINS]
+    for i,(expert,margin) in enumerate(actions):
         a=np.column_stack([x,np.full(n,margin,np.float32)])
         for r,name in enumerate(RESOURCES):
             for k,metric in enumerate(('shortage','waste')):
@@ -62,7 +63,7 @@ def route(x,models,threads=4):
 
 def selected_request(req,choices):
     n=req.shape[1]
-    if choices.shape!=(n,2) or not np.issubdtype(choices.dtype,np.integer) or np.any((choices<0)|(choices>=len(ACTIONS))):
+    if choices.shape!=(n,2) or not np.issubdtype(choices.dtype,np.integer) or np.any((choices<0)|(choices>=len(req))):
         raise ValueError('Invalid actions')
     return np.column_stack([req[choices[:,r],np.arange(n),r] for r in range(2)])
 

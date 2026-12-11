@@ -1,0 +1,29 @@
+phase_a_sha: 97c2c61032050418bdbaee0d0273adeb33df7d17
+phase_a_config: bfedaedd5db882bcf41e293e1bc0351d52743d588453e93b0c0081cdb6c232a7
+device: cpu
+inference_batch: 512
+phase_b:
+  models: [lstm]
+  seeds: [20261209, 20261210, 20261211]
+  targets: [[cpu_mean], [mem_mean], [cpu_mean, mem_mean]]
+  input_sets:
+    - [cpu_mean, mem_mean, cpu_max]
+    - [cpu_mean, mem_mean, mem_max]
+    - [cpu_mean, mem_mean, cpu_max, mem_max]
+  histories: [12, 24, 48]
+  # "first" selects one eligible server by sorted ID using training history alone.
+  local_servers: first
+  pooled_reference: alibaba
+phase_c:
+  experts: [persistence, moving_average, lstm, transformer, dlinear, nlinear, lightgbm, tcn, tsmixer, itransformer, patchtst]
+  seeds: [20261209, 20261210, 20261211]
+  rounds: 100
+  threads: 4
+hpo_review:
+  run_paired_probe: false
+  train_windows: 262144
+  validation_windows: 65536
+  epochs: 30
+  patience: 5
+  boosting_rounds: [64, 128]
+  tree_patience: 8

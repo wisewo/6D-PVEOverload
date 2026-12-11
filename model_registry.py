@@ -191,7 +191,8 @@ def build(job):
     name, h, f = job["model"], job["history"], job["horizon"]
     inputs, targets = job["inputs"], job["targets"]
     n, t = len(inputs), len(targets)
-    cols = [inputs.index(k) for k in targets]
+    # A direct head can forecast a resource excluded by an input-feature ablation.
+    cols = [] if name in ("lstm", "transformer", "lightgbm", "tcn") else [inputs.index(k) for k in targets]
     p = {k: v for k, v in job.get("params", {}).items() if k not in ("lr", "batch", "optimizer")}
     if name in ("persistence", "moving_average"):
         window = 1 if name == "persistence" else p.get("window", h)

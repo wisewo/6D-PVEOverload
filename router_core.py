@@ -35,7 +35,7 @@ def profile(x):
 
 def losses(p,y):
     """p [expert,sample,6,2], y [sample,6,2]; returns [sample,2,expert]."""
-    if p.shape != (4,len(y),6,2) or y.shape[1:] != (6,2) or not np.isfinite(p).all() or not np.isfinite(y).all():
+    if p.ndim != 4 or len(p) < 1 or p.shape[1:] != (len(y),6,2) or y.shape[1:] != (6,2) or not np.isfinite(p).all() or not np.isfinite(y).all():
         raise ValueError('Expected complete six-step labels and forecasts')
     return np.abs(p.astype(np.float64)-y[None]).mean(2).transpose(1,2,0)
 
@@ -43,7 +43,7 @@ def losses(p,y):
 def choose(p,c):
     c = np.asarray(c)
     n = p.shape[1]
-    if c.shape != (n,2) or not np.issubdtype(c.dtype,np.integer) or np.any((c<0)|(c>=4)):
+    if c.shape != (n,2) or not np.issubdtype(c.dtype,np.integer) or np.any((c<0)|(c>=len(p))):
         raise ValueError('Invalid expert choices')
     result = np.empty((n,6,2), dtype=p.dtype)
     for r in range(2):
@@ -77,28 +77,30 @@ def apply_rules(x,rules):
     return result
 
 
-def train(x,cost,rounds=100,threads=4,min_leaf=50):
+def train(x,cost,rounds=100,threads=4,min_leaf=50,experts=EXPERTS):
     """Both learned routers use exactly the same past-only features, labels and fit budget per booster."""
     import lightgbm as lgb
     params = dict(learning_rate=.05,num_leaves=31,min_data_in_leaf=min_leaf,verbosity=-1,
                   num_threads=threads,deterministic=True,force_col_wise=True,seed=20261209)
+    if cost.shape != (len(x),2,len(experts)) or len(set(experts)) != len(experts):
+        raise ValueError('Router cost and expert axis differ')
     models = {}
     for r,name in enumerate(RESOURCES):
         label = cost[:,r].argmin(1)
-        models['cls_'+name] = lgb.train(dict(params,objective='multiclass',num_class=4),
+        models['cls_'+name] = lgb.train(dict(params,objective='multiclass',num_class=len(experts)),
                             lgb.Dataset(x,label=label,feature_name=FEATURE_NAMES),num_boost_round=rounds)
         # Regress expected absolute error in 1e-4 server-capacity units for numerical scaling.
-        for m,e in enumerate(EXPERTS):
+        for m,e in enumerate(experts):
             models['reg_'+name+'_'+e] = lgb.train(dict(params,objective='regression'),
                             lgb.Dataset(x,label=cost[:,r,m]*1e4,feature_name=FEATURE_NAMES),num_boost_round=rounds)
     return models
 
 
-def route(x,models,threads=4):
+def route(x,models,threads=4,experts=EXPERTS):
     cls,reg = [],[]
     for name in RESOURCES:
         prob = models['cls_'+name].predict(x,num_threads=threads)
-        risk = np.column_stack([models['reg_'+name+'_'+e].predict(x,num_threads=threads) for e in EXPERTS])
+        risk = np.column_stack([models['reg_'+name+'_'+e].predict(x,num_threads=threads) for e in experts])
         if not np.isfinite(prob).all() or not np.isfinite(risk).all():
             raise ValueError('Nonfinite router output')
         cls.append(prob.argmax(1))
@@ -106,7 +108,7 @@ def route(x,models,threads=4):
     return {'classification':np.column_stack(cls),'regression':np.column_stack(reg)}
 
 
-def score(p,c,y,keep,cost):
+def score(p,c,y,keep,cost,experts=EXPERTS):
     """Score only complete horizons; selection rates describe the full decision cohort."""
     chosen = choose(p,c)[keep].astype(np.float64)
     e = chosen-y[keep]
@@ -116,9 +118,9 @@ def score(p,c,y,keep,cost):
         regret = np.maximum(0,realized-cost[:,r].min(1))
         result[name] = dict(mae=float(np.abs(e[:,:,r]).mean()),rmse=float(np.sqrt(np.square(e[:,:,r]).mean())),
               mean_regret=float(regret.mean()),oracle_match=float((regret<=1e-10).mean()),
-              selection_counts=np.bincount(c[:,r],minlength=4).tolist())
+              selection_counts=np.bincount(c[:,r],minlength=len(experts)).tolist())
     # Both resources may select the same neural expert; count needed task-level calls once.
-    result['neural_task_calls'] = {m:int((c==i).any(1).sum()) for i,m in enumerate(EXPERTS) if i>=2}
+    result['neural_task_calls'] = {m:int((c==i).any(1).sum()) for i,m in enumerate(experts) if m not in ('persistence','moving_average','lightgbm')}
     return result
 
 

@@ -231,3 +231,4 @@ __marimo__/
 # Phase A controller state and downloaded artifacts
 /results_v2/
 /.venv-controller/
+/post_results/

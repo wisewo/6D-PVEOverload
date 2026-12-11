@@ -188,3 +188,83 @@ def test_cluster_pairing_and_correction():
     bad=dict(arr,servers=list(reversed(range(8))))
     with pytest.raises(ValueError):
         Paired([arr,bad,arr])
+
+
+def test_verify_manifest_ignores_smoke_as_a_plus_1_parent(tmp_path,monkeypatch):
+    import ax_runner
+    from data_pipeline import file_sha256
+    from dataset_smoke import DATASET_ID
+    from hpo import digest
+    from study_controller import smoke_graph
+    from study_plan import PLAN,manifest,plus_graph
+    from test_plus_plan import inputs
+
+    old=inputs()
+    plan=dict(protocol=PLAN,phase="A+",source=digest(sorted(r["forecast_sha256"] for r in old)))
+    rev="c"*40
+    identity=dict(revision=rev,token=digest(dict(revision=rev,plan=plan)),dataset_id=DATASET_ID)
+    plus=tmp_path/"plus"
+    plus.mkdir()
+    (plus/"run.json").write_text(json.dumps(dict(**identity,plan=plan)))
+
+    def make_results(name,graph):
+        by_key={}
+        for k,n in graph.items():
+            if "job" in n["args"]:
+                j=n["args"]["job"]
+                ds=j["dataset"]
+                audit={"train":{"count":30},"validation":{"dataset":ds,"stage":name}}
+                step=3 if j["model"]=="lstm" else 2
+                by_key[k]=dict(job=j,score=float(j["candidate"][1:]),
+                               best_steps=[step]*(12 if j["model"]=="lightgbm" else 1),
+                               task_id=f"{name}-{k}",forecast_sha256="b"*64,identity="id",
+                               stats={},commit=rev,config_hash=identity["token"],audit=audit)
+            else:
+                ds=n["args"]["dataset"]
+                by_key[k]=dict(dataset=ds,scores={"persistence":{},"moving_average":{}},
+                               audit={"dataset":ds,"stage":name})
+        return by_key
+
+    stored={}
+    previous=[]
+    confirmed=[]
+    for name in ("smoke","A+1","A+2","A+3"):
+        folder=plus/name
+        (folder/"backups").mkdir(parents=True)
+        graph=smoke_graph(old) if name=="smoke" else plus_graph(name,old,previous)
+        (folder/"graph.json").write_text(json.dumps(graph))
+        res=make_results(name,graph)
+        stored[name]=res
+        backup_hashes={}
+        if graph:
+            z=folder/"backups"/(name+".zip")
+            with zipfile.ZipFile(z,"w") as f:
+                f.writestr("ok","1")
+            backup_hashes[name]=file_sha256(z)
+        state=dict(**identity,halt=None,backup_hashes=backup_hashes,
+                   jobs={k:dict(status="verified",receipt=dict(task_id=f"{name}-{k}",stage=name,key=k)) for k in graph})
+        (folder/"state.json").write_text(json.dumps(state))
+        if name!="smoke":
+            previous=[r for r in res.values() if "job" in r]
+        if name=="A+2":
+            confirmed=previous
+
+    refs=manifest(old,confirmed,previous)
+    record=dict(schema="phase-plus-final-v1",**identity,checkpoints=refs,source=str(tmp_path/"orig"),plus_jobs=288)
+    (plus/"checkpoint_manifest.json").write_text(json.dumps(record))
+
+    monkeypatch.setattr(ax_runner,"git",lambda *a: "")
+    monkeypatch.setattr(ax_runner,"read_phase",lambda *a: old)
+    monkeypatch.setattr(ax_runner,"verify_unit",lambda path,r,payload: stored[r["stage"]][r["key"]])
+
+    verified=ax_runner.verify_manifest(plus)
+    assert len(verified["checkpoints"])==54
+    assert sum(c["origin"]=="A+3" for c in verified["checkpoints"])==6
+    assert sum(c["origin"]=="A4" for c in verified["checkpoints"])==48
+
+    tampered=json.loads((plus/"A+1"/"graph.json").read_bytes())
+    first_key=next(k for k,n in tampered.items() if "job" in n["args"])
+    tampered[first_key]["args"]["job"]["parents"]=["tampered"]
+    (plus/"A+1"/"graph.json").write_text(json.dumps(tampered))
+    with pytest.raises(ValueError,match="promotion graph changed"):
+        ax_runner.verify_manifest(plus)

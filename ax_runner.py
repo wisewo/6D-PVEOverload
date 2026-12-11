@@ -43,7 +43,7 @@ def verify_manifest(root):
             require(file_sha256(folder/"backups"/(name+".zip"))==state["backup_hashes"][name],"A+ backup mismatch")
         if name!="smoke":
             check_cohorts(results)
-        previous=[r for r in results.values() if "job" in r]
+            previous=[r for r in results.values() if "job" in r]
         if name=="A+2":
             confirmed=previous
     require(manifest(original,confirmed,previous)==frozen["checkpoints"],"Frozen checkpoints differ")

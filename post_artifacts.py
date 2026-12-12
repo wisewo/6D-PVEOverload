@@ -9,10 +9,24 @@ from dataset_smoke import DATASET_ID
 from hpo import digest
 
 FILENAMES = {"result":"result.json","forecast":"forecast.pt","routers":"routers.zip",
-             "predictions":"predictions.npy","receipt":"receipt.json","resume":"resume.pt","features":"features.npz","tables":"tables.zip","locals":"locals.zip"}
+             "predictions":"predictions.npy","receipt":"receipt.json","resume":"resume.pt",
+             "features":"features.npz","tables":"tables.zip","locals":"locals.zip",
+             "server_stats":"server_stats.npz","m2_meta":"m2_meta.json"}
 
 
 def expected_files(kind):
+    bm1 = {
+        "bm1_smoke": {"result"},
+        "bm1_mlr": {"result", "forecast", "predictions", "server_stats"},
+        "bm1_local_mlr": {"result", "locals", "server_stats"},
+        "bm1_local_neural": {"result", "locals", "server_stats"},
+        "bm1_train_eval": {"result", "forecast", "server_stats"},
+        "bm1_cross": {"result", "server_stats"},
+        "bm1_m2_export": {"result", "predictions", "m2_meta"},
+        "bm1_peak_analysis": {"result", "server_stats"},
+    }
+    if kind in bm1:
+        return bm1[kind]
     extra = {"bc_pool":"forecast","bc_local":"locals","ax_features":"features", "ax_analysis":"tables", "ax_predict":"predictions", "ax_train":"forecast",
              "plus_search":"forecast", "plus_confirm":"forecast", "plus_refit":"forecast", "b_fit":"forecast", "c_fit":"routers", "c_predict":"predictions"}.get(kind)
     return {"result", extra} if extra else {"result"}

@@ -167,6 +167,17 @@ class PatchTST(nn.Module):
         return y.transpose(1, 2) * scale + mean
 
 
+class OLSLinear(nn.Module):
+    """Ordinary Least Squares multiple linear regression over flattened past inputs with intercept."""
+    def __init__(self, h, f, n, t):
+        super().__init__()
+        self.history, self.horizon, self.inputs, self.targets = h, f, n, t
+        self.linear = nn.Linear(h * n, f * t, bias=True)
+
+    def forward(self, x):
+        return self.linear(x.reshape(len(x), -1)).reshape(len(x), self.horizon, self.targets)
+
+
 class DirectTrees(nn.Module):
     """One CPU booster per (horizon, target), serialized as LightGBM model text."""
     def __init__(self, horizon, targets, threads=4):
@@ -192,8 +203,10 @@ def build(job):
     inputs, targets = job["inputs"], job["targets"]
     n, t = len(inputs), len(targets)
     # A direct head can forecast a resource excluded by an input-feature ablation.
-    cols = [] if name in ("lstm", "transformer", "lightgbm", "tcn") else [inputs.index(k) for k in targets]
+    cols = [] if name in ("lstm", "transformer", "lightgbm", "tcn", "mlr") else [inputs.index(k) for k in targets]
     p = {k: v for k, v in job.get("params", {}).items() if k not in ("lr", "batch", "optimizer")}
+    if name == "mlr":
+        return OLSLinear(h, f, n, t)
     if name in ("persistence", "moving_average"):
         window = 1 if name == "persistence" else p.get("window", h)
         if not 1 <= window <= h:

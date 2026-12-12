@@ -118,6 +118,9 @@ def verify_unit(path, r, payload):
     elif kind.startswith(("plus_", "ax_", "bc_")):
         from study_worker import validate_result
         validate_result(kind, result, r, payload)
+    elif kind.startswith("bm1_"):
+        from bm1_worker import validate_result
+        validate_result(kind, result, r, payload)
     return result
 
 

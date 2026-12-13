@@ -117,7 +117,7 @@ def bm1_stage(root: Path, name: str, graph: dict, identity: dict, plan: dict, ba
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description="Approval-gated Phase B-M1 ClearML Controller")
-    parser.add_argument("action", choices=["dry-run", "plan", "run"])
+    parser.add_argument("action", choices=["dry-run", "plan", "run", "republish"])
     parser.add_argument("--plus-root", type=Path, required=True, help="Verified Phase A+ study_results/plus directory")
     parser.add_argument("--ax-root", type=Path, required=True, help="Verified Phase A-X study_results/ax directory")
     parser.add_argument("--output", type=Path, default=ROOT / "bm1_results")
@@ -145,6 +145,57 @@ def main(argv=None):
         printable = {k: v for k, v in pkg.items() if k != "matrix"}
         printable["matrix_rows"] = len(pkg["matrix"])
         print(json.dumps(printable, indent=2, ensure_ascii=False))
+        return 0
+
+    if args.action == "republish":
+        require(bool(args.approved_plan), "republish requires --approved-plan <digest>")
+        root = args.output.resolve() / args.approved_plan
+        run_meta = json.loads((root / "run.json").read_bytes())
+        eval_folder = root / "evaluation"
+        eval_state = json.loads((eval_folder / "state.json").read_bytes())
+        graph = json.loads((eval_folder / "graph.json").read_bytes())
+        require(
+            all(e["status"] == "verified" for e in eval_state["jobs"].values())
+            and set(eval_state["jobs"]) == set(graph),
+            "Cannot republish: not all evaluation jobs are verified",
+        )
+        refs, ax_preds, ax_features, servers, provenance = load_prior_assets(args.plus_root.resolve(), args.ax_root.resolve())
+        _, matrix, _ = build_bm1_graph(refs, ax_preds, ax_features, servers, options=run_meta["plan"]["options"])
+        results = {k: json.loads((eval_folder / "units" / k / "result.json").read_bytes()) for k in graph}
+        plus_ckpts = json.loads((args.plus_root.resolve() / "checkpoint_manifest.json").read_bytes())["checkpoints"]
+        meta = dict(
+            revision=run_meta["revision"],
+            token=run_meta["token"],
+            dataset_id=run_meta["dataset_id"],
+            protocol=run_meta["plan"]["protocol"],
+            options=run_meta["plan"]["options"],
+            approval_digest=args.approved_plan,
+            provenance=provenance,
+            plus_checkpoints=[c for c in plus_ckpts if c["job"]["model"] in ("lstm", "patchtst", "itransformer")],
+            tasks=eval_state["jobs"],
+        )
+        final = root / "published"
+        with tempfile.TemporaryDirectory(dir=root) as tmp:
+            dest = Path(tmp) / "published"
+            publish_bm1(
+                dest, eval_folder, graph, results, meta,
+                ax_published_dir=args.ax_root.resolve() / "published",
+                matrix_rows=matrix,
+                plus_root=args.plus_root.resolve(),
+                ax_root=args.ax_root.resolve(),
+            )
+            old_final = root / "published_prev"
+            if old_final.exists():
+                import shutil
+                shutil.rmtree(old_final)
+            if final.exists():
+                final.rename(old_final)
+            dest.rename(final)
+            if old_final.exists():
+                import shutil
+                shutil.rmtree(old_final)
+        receipt = create_verified_backup(root, final, overwrite=True)
+        print("Phase B-M1 republished", final, "manifest", receipt["manifest"], "backup", receipt["sha256"], flush=True)
         return 0
 
     # Strict approval gate before ANY ClearML submission or output creation
@@ -183,6 +234,8 @@ def main(argv=None):
                     dest, eval_folder, graph, results, meta,
                     ax_published_dir=args.ax_root.resolve() / "published",
                     matrix_rows=matrix,
+                    plus_root=args.plus_root.resolve(),
+                    ax_root=args.ax_root.resolve(),
                 )
                 dest.rename(final)
         receipt = create_verified_backup(root, final)

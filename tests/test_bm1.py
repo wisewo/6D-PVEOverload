@@ -149,7 +149,34 @@ def test_ols_mlr_column_decoupling_and_checkpoint_roundtrip(tmp_path):
     torch.testing.assert_close(pj[:, :, 1:2], pm, rtol=1e-5, atol=1e-6)
 
 
-# --- 2. Structural Invariance (PatchTST M-CPU == U-CPU, Persistence History Invariance) ---
+def test_patchtst_channel_independence_equivalence():
+    from forecasting.inference import select
+
+    job = select("alibaba", "patchtst")
+    torch.manual_seed(42)
+    net_u = build(dict(job, inputs=["cpu_mean"], targets=["cpu_mean"])).eval()
+    torch.manual_seed(42)
+    net_m = build(dict(job, targets=["cpu_mean"])).eval()
+    x = torch.randn(8, 24, 2)
+    with torch.inference_mode():
+        torch.testing.assert_close(net_u(x[:, :, :1]), net_m(x), rtol=0, atol=0)
+
+
+def test_cli_export_and_read(tmp_path, monkeypatch):
+    from forecasting import __main__ as cli
+
+    cache = make_multi_server_cache(tmp_path / "cache", "alibaba", n_servers=2)
+    monkeypatch.setattr(cli, "cache_path", lambda assets, dataset: cache)
+    monkeypatch.delenv("M1_BACKUP", raising=False)
+    folder = str(tmp_path / "handoff")
+    common = ["--dataset", "alibaba", "--model", "persistence", "--assets", str(cache)]
+    export = cli.parser().parse_args(["export", *common, "--out", folder])
+    result = cli.main(export)
+    sample = cli.main(cli.parser().parse_args(["bundle", *common, "--folder", folder]))
+    assert sample["count"] == result["count"] > 0
+    assert sample["shape"] == (1, 6, 2)
+    with pytest.raises(FileExistsError):
+        cli.main(export)
 
 
 def test_no_future_leakage_in_mlr_and_m2_export_guard(tmp_path):

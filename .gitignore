@@ -234,3 +234,26 @@ __marimo__/
 /post_results/
 /study_results/
 /bm1_results/
+
+# Release workspaces, private credentials and model artifacts
+.env*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.conf
+.clearml/
+*.pt
+*.pth
+*.ckpt
+*.npy
+*.npz
+*.zip
+*.bundle
+*.log
+/cache/
+/backup/
+/restored/
+/runs/
+/private/
+/artifacts/

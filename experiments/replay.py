@@ -50,6 +50,8 @@ def replay(root, output):
     publish_bm1(output, folder, graph, results, meta, ax_published_dir=ax / "published",
                 matrix_rows=matrix, plus_root=plus, ax_root=ax)
     actual = read(output / "experiment_manifest.json")["files"]
+    if actual == expected:
+        check(output / "experiment_manifest.json", receipt["original_sha256"])
     changed = sorted(k for k in set(actual) | set(expected) if actual.get(k) != expected.get(k))
     print(json.dumps(dict(nodes=len(graph), matrix=len(matrix), files=len(actual), byte_differences=changed)))
     if changed:
@@ -74,4 +76,3 @@ if __name__ == "__main__":
             check(target, digest)
         sys.path.insert(0, sandbox)
         replay(args.assets, dest)
-

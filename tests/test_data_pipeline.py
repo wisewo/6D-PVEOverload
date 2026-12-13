@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-from data_pipeline import (iter_sample_starts,training_stats,server_candidates,TaskWindowDataset,
+from forecasting.data_pipeline import (iter_sample_starts,training_stats,server_candidates,TaskWindowDataset,
                            ServerWindows,FEATURES,NWIN)
 
 

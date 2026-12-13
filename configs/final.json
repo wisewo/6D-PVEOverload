@@ -1,0 +1,297 @@
+{
+  "seeds": [
+    20261209,
+    20261210,
+    20261211
+  ],
+  "inference_batch": 512,
+  "profiles": {
+    "alibaba": {
+      "itransformer": {
+        "candidate": "c10",
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "fixed_steps": [
+          17
+        ],
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "max_steps": null,
+        "params": {
+          "batch": 1024,
+          "dropout": 0.2,
+          "ffn": 128,
+          "heads": 2,
+          "hidden": 32,
+          "layers": 2,
+          "lr": 0.001
+        },
+        "patience": 5,
+        "sample_seed": 162412,
+        "stage": "A+3",
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "train_cap": null,
+        "tree_threads": 6,
+        "val_cap": null,
+        "val_days": []
+      },
+      "lstm": {
+        "candidate": "c03",
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "fixed_steps": [
+          8
+        ],
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "max_steps": null,
+        "params": {
+          "batch": 256,
+          "dropout": 0,
+          "hidden": 32,
+          "layers": 1,
+          "lr": 0.001,
+          "optimizer": "rmsprop"
+        },
+        "patience": 5,
+        "sample_seed": 162412,
+        "stage": "A+3",
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "train_cap": null,
+        "tree_threads": 6,
+        "val_cap": null,
+        "val_days": []
+      },
+      "patchtst": {
+        "candidate": "c11",
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "fixed_steps": [
+          9
+        ],
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "max_steps": null,
+        "params": {
+          "batch": 512,
+          "dropout": 0.2,
+          "ffn": 64,
+          "heads": 4,
+          "hidden": 32,
+          "layers": 2,
+          "lr": 0.001,
+          "patch": 6,
+          "stride": 3
+        },
+        "patience": 5,
+        "sample_seed": 162412,
+        "stage": "A+3",
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "train_cap": null,
+        "tree_threads": 6,
+        "val_cap": null,
+        "val_days": []
+      },
+      "mlr": {
+        "stage": "B-M1",
+        "study": "baseline_global",
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "params": {
+          "rcond": 1e-12
+        },
+        "sample_seed": 162412,
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "val_days": [],
+        "fixed_steps": [
+          1
+        ]
+      }
+    },
+    "borg": {
+      "itransformer": {
+        "candidate": "c03",
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "fixed_steps": [
+          13
+        ],
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "max_steps": null,
+        "params": {
+          "batch": 1024,
+          "dropout": 0.1,
+          "ffn": 64,
+          "heads": 4,
+          "hidden": 64,
+          "layers": 3,
+          "lr": 0.0005
+        },
+        "patience": 5,
+        "sample_seed": 162412,
+        "stage": "A+3",
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "train_cap": null,
+        "tree_threads": 6,
+        "val_cap": null,
+        "val_days": []
+      },
+      "lstm": {
+        "candidate": "c01",
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "fixed_steps": [
+          16
+        ],
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "max_steps": null,
+        "params": {
+          "batch": 256,
+          "dropout": 0.1,
+          "hidden": 128,
+          "layers": 2,
+          "lr": 0.0005
+        },
+        "patience": 5,
+        "sample_seed": 162412,
+        "stage": "A+3",
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "train_cap": null,
+        "tree_threads": 6,
+        "val_cap": null,
+        "val_days": []
+      },
+      "patchtst": {
+        "candidate": "c10",
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "fixed_steps": [
+          10
+        ],
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "max_steps": null,
+        "params": {
+          "batch": 512,
+          "dropout": 0.2,
+          "ffn": 64,
+          "heads": 4,
+          "hidden": 32,
+          "layers": 2,
+          "lr": 0.0005,
+          "patch": 6,
+          "stride": 3
+        },
+        "patience": 5,
+        "sample_seed": 162412,
+        "stage": "A+3",
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "train_cap": null,
+        "tree_threads": 6,
+        "val_cap": null,
+        "val_days": []
+      },
+      "mlr": {
+        "stage": "B-M1",
+        "study": "baseline_global",
+        "history": 24,
+        "horizon": 6,
+        "inputs": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "targets": [
+          "cpu_mean",
+          "mem_mean"
+        ],
+        "params": {
+          "rcond": 1e-12
+        },
+        "sample_seed": 162412,
+        "fit_days": [
+          1,
+          2,
+          3
+        ],
+        "val_days": [],
+        "fixed_steps": [
+          1
+        ]
+      }
+    }
+  }
+}

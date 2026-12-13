@@ -1,0 +1,5 @@
+-r ../requirements.txt
+scipy==1.17.1
+PyYAML==6.0.4
+filelock==3.32.7
+matplotlib>=3.8,<4

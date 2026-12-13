@@ -1,2 +1,0 @@
--r requirements_v2.txt
-matplotlib>=3.8,<4

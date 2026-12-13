@@ -1,0 +1,4 @@
+-r gpu.txt
+-r analysis.txt
+lightgbm==4.6.0
+clearml==2.3.0

@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+results/**/*.csv -text whitespace=cr-at-eol
+results/reused_ax/*.md -text

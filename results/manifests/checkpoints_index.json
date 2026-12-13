@@ -1,0 +1,5282 @@
+[
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e1a81f44ca8ea97bcb3e5756dd4e5d80b3887a63e9e0590a087803987f80cdfd",
+    "checkpoint_bytes": 116209,
+    "asset": "LOCAL-02675",
+    "restore": "study_results/plus/A+3/units/plus_refit-e3a9f6a6b3186adb21546ead/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "edfa916c9d96d67db0b2cd400728586aef2d1d832ee25fe6b91c70e3efe32f74",
+    "checkpoint_bytes": 116209,
+    "asset": "LOCAL-02618",
+    "restore": "study_results/plus/A+3/units/plus_refit-8db404ad76388ac72bdb890d/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "79dc54f69088bb2bafd91e3b3b27dafcf421da266c338e68f9a8f7a0ce887203",
+    "checkpoint_bytes": 116209,
+    "asset": "LOCAL-02663",
+    "restore": "study_results/plus/A+3/units/plus_refit-c53b1a3e86bf814393a4765b/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "2866c2dfb82256103324c1ab8727bd394e41311e797af93caba9c5b9fe0f454a",
+    "checkpoint_bytes": 24289,
+    "asset": "LOCAL-02537",
+    "restore": "study_results/plus/A+3/units/plus_refit-0512d028f8e8b4ee90184cd9/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "ed7a60bd7f250cd1fb941f1762b14937e10edd411612025168f7dd27a4542d1e",
+    "checkpoint_bytes": 24289,
+    "asset": "LOCAL-02624",
+    "restore": "study_results/plus/A+3/units/plus_refit-98d4361f60af9bea88bb4b2b/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "bd3c0cf688481e7c347a54503dd4868ee46d112e79bbd4389b085bf81f82199c",
+    "checkpoint_bytes": 24289,
+    "asset": "LOCAL-02669",
+    "restore": "study_results/plus/A+3/units/plus_refit-d7976d307750323d1a2dd2af/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "77fab9da6c44a86f1d79092444b1e708c4de9d67449d802738590a2b152c3c0a",
+    "checkpoint_bytes": 87343,
+    "asset": "LOCAL-02573",
+    "restore": "study_results/plus/A+3/units/plus_refit-4459130c6695b601e1ec747b/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "71c697dff079975ad5d264a5b945c60fbff198000cccf93f28c4ee71674c4d2b",
+    "checkpoint_bytes": 87343,
+    "asset": "LOCAL-02549",
+    "restore": "study_results/plus/A+3/units/plus_refit-17c16b11346a78dd1d150a8b/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "41509d7b810566da8d23479cb2a0c8a3590c2cd47aecac24cf20b69a41876931",
+    "checkpoint_bytes": 87343,
+    "asset": "LOCAL-02540",
+    "restore": "study_results/plus/A+3/units/plus_refit-0d2e72383e50c7a586b5b37f/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6aeb00c215f2d87e8f18fafedb2b858cff790eb362e29bfbbdc0242d7cb2717e",
+    "checkpoint_bytes": 324825,
+    "asset": "LOCAL-02621",
+    "restore": "study_results/plus/A+3/units/plus_refit-92f2a400bd2b7b89cbc66e4d/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "c8cea97c8fdbcea66429b22d3cc8a65f3e2b461ccc0c141527030d51d42aab06",
+    "checkpoint_bytes": 324825,
+    "asset": "LOCAL-02597",
+    "restore": "study_results/plus/A+3/units/plus_refit-6944ee6bba871f4617e5aa47/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e6b06f883666e31b6703fc5205f614ef134b26ebb12f3e5e11b54feed58f7f14",
+    "checkpoint_bytes": 324825,
+    "asset": "LOCAL-02612",
+    "restore": "study_results/plus/A+3/units/plus_refit-8883970374284cf1d984f290/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8ed0a133a9632cbc41242a39dae050a26d037929dfe4b546cd84bf0628517864",
+    "checkpoint_bytes": 810133,
+    "asset": "LOCAL-02579",
+    "restore": "study_results/plus/A+3/units/plus_refit-56afcd6c07e1da8cc124691d/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "29f9ade01bc72e8675fcd37b23df55135f88bee371a16f8c514f8b67327452ae",
+    "checkpoint_bytes": 810133,
+    "asset": "LOCAL-02588",
+    "restore": "study_results/plus/A+3/units/plus_refit-5ed6bd07a347e34d916e8dc9/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "d6b7945aca4ba15e95d825de60d6bbd9d64ce276c91abcbd3ce480b9f72e125f",
+    "checkpoint_bytes": 810133,
+    "asset": "LOCAL-02576",
+    "restore": "study_results/plus/A+3/units/plus_refit-51332661abbc62206883e191/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "470ce3723be2e33f9f77b341022115ecd7a3970d8dc8aa10c19b73788ad0825d",
+    "checkpoint_bytes": 87343,
+    "asset": "LOCAL-02585",
+    "restore": "study_results/plus/A+3/units/plus_refit-5de5768289833413f654ed27/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "52d356110d23edc57f326f2d4877a9f49d930ac5aa6e289b44690cd455a18a74",
+    "checkpoint_bytes": 87343,
+    "asset": "LOCAL-02543",
+    "restore": "study_results/plus/A+3/units/plus_refit-0ee0609b831a0a65fb9fd98a/forecast.pt"
+  },
+  {
+    "origin": "A+3_reused",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "82f8f93b818676eaff1832497b08f905db73dd2fcbfbbb58623aef65d45b43e1",
+    "checkpoint_bytes": 87343,
+    "asset": "LOCAL-02630",
+    "restore": "study_results/plus/A+3/units/plus_refit-a667b9a61d97830e945d9f59/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_mlr-24b6e4e3590bd2bbf7af8db9",
+    "phase": "B0",
+    "rq": "RQ4",
+    "study": "baseline_global",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "fc9c545a53fc8f913e824e653301e13c23baa334279ed49d7a5346c0c51c0e96",
+    "checkpoint_bytes": 4973,
+    "asset": "LOCAL-03304",
+    "restore": "B/evaluation/units/bm1_mlr-24b6e4e3590bd2bbf7af8db9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_mlr-c471c1769316b5098f7316e6",
+    "phase": "B0",
+    "rq": "RQ4",
+    "study": "baseline_global",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "69b50055636264bd9e37258845b61d9890a686465e73bdee3583f9e0473b9b7e",
+    "checkpoint_bytes": 4973,
+    "asset": "LOCAL-03308",
+    "restore": "B/evaluation/units/bm1_mlr-c471c1769316b5098f7316e6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-002c515f43c66846c1601fb1",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "057bda6f1045ae80bf1384b3dddfcd7c6fb26e2ce00f4c6da06f0331381678f5",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03318",
+    "restore": "B/evaluation/units/bm1_train_eval-002c515f43c66846c1601fb1/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-032812031ba465b26e25c837",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e52e6d8e9f9b88944be5b1091fde249862387c3cbb3f83cc9e2e85679e63798a",
+    "checkpoint_bytes": 119089,
+    "asset": "LOCAL-03322",
+    "restore": "B/evaluation/units/bm1_train_eval-032812031ba465b26e25c837/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0584bd449000c1f944c7eb82",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "cd13fa02fda1a165734fe9518ec1e77208ccf596f66d7295f6018e6073d6ff02",
+    "checkpoint_bytes": 812053,
+    "asset": "LOCAL-03326",
+    "restore": "B/evaluation/units/bm1_train_eval-0584bd449000c1f944c7eb82/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-05dd71a0ad923c07dd8a4ba5",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "fac921fd3c6f10bf5ee5aaca29acca576f55c682d917ef6aff02977c98de89e6",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03330",
+    "restore": "B/evaluation/units/bm1_train_eval-05dd71a0ad923c07dd8a4ba5/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-066aa1c17e3c086c4be524ba",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "edd5d05163ab4dad30bd8ec84f8ce3f43503d4336e4caa9a2ad251ff642dd55f",
+    "checkpoint_bytes": 806869,
+    "asset": "LOCAL-03334",
+    "restore": "B/evaluation/units/bm1_train_eval-066aa1c17e3c086c4be524ba/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-08415ec5c1bad79fa2758836",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "ac98df1c0e946c1299ca826abdd885d5d852c9aee4de2cb298fe64c510c786f0",
+    "checkpoint_bytes": 83567,
+    "asset": "LOCAL-03338",
+    "restore": "B/evaluation/units/bm1_train_eval-08415ec5c1bad79fa2758836/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0a406441d6e284fcd311809d",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "fc4f8389c6dbf5fe98455b728603a7ab14e062332f703e6b3e8a1ff642193459",
+    "checkpoint_bytes": 94319,
+    "asset": "LOCAL-03342",
+    "restore": "B/evaluation/units/bm1_train_eval-0a406441d6e284fcd311809d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0a55ea52c9481690cb42c6d4",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "279e13295f0aa12f8b28db4037c672d2cbdea03283f68d4155fbc96ed1d98d7b",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03346",
+    "restore": "B/evaluation/units/bm1_train_eval-0a55ea52c9481690cb42c6d4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0bac4d5c1b42f3b95fa532dd",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e51c287a5e5bdef1b5c0737a8b04c028233940c3cac22866532b35914d5caf12",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03350",
+    "restore": "B/evaluation/units/bm1_train_eval-0bac4d5c1b42f3b95fa532dd/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0c357626ae5952def2c00c59",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "f66fc7cd74acb55315c04b26404915ab882ac49c38221dc0581ff628ec978d22",
+    "checkpoint_bytes": 22817,
+    "asset": "LOCAL-03354",
+    "restore": "B/evaluation/units/bm1_train_eval-0c357626ae5952def2c00c59/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0ca20d3b66bc3246b759e6c8",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "77b89369628949168551cbe59a6451738b676d250842856d79edd1e186df8cab",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03358",
+    "restore": "B/evaluation/units/bm1_train_eval-0ca20d3b66bc3246b759e6c8/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0e91fdd16f382b6274af69b1",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "588a88c58b46728b38512fb681ca276ee1f6710140511cfdd2863397e3676a95",
+    "checkpoint_bytes": 320025,
+    "asset": "LOCAL-03362",
+    "restore": "B/evaluation/units/bm1_train_eval-0e91fdd16f382b6274af69b1/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-0ff1f2709b6bc0da1c341ad6",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "9e96b4aa2cb09b1ff7df8faf90d21563e8e699c0855f2972b817a24e67ae01c4",
+    "checkpoint_bytes": 81775,
+    "asset": "LOCAL-03366",
+    "restore": "B/evaluation/units/bm1_train_eval-0ff1f2709b6bc0da1c341ad6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1033fba983bb7be5e76c874c",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8c10278676e52222d156d475b656654989286eec875eb37e1513e49567b9a24b",
+    "checkpoint_bytes": 94319,
+    "asset": "LOCAL-03370",
+    "restore": "B/evaluation/units/bm1_train_eval-1033fba983bb7be5e76c874c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-12e89e1fff0de8d66b6a9957",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "f2738d7c5ae652ddf5e0639b150e9f27dd1f0c26fc45892d1785377e0e23d51d",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03374",
+    "restore": "B/evaluation/units/bm1_train_eval-12e89e1fff0de8d66b6a9957/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-147038210d5b2d4146b78cb7",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1fe904ddab925eb73fc87be4ef0daace551ba7663f051168fd1eb6ca8ac9a249",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03378",
+    "restore": "B/evaluation/units/bm1_train_eval-147038210d5b2d4146b78cb7/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1488c268d1785eb24191f21c",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "019760c2f687dd8d7ec7bad4ecf2e486db4f6527c421ff68a6d00eb5fb69e21d",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03382",
+    "restore": "B/evaluation/units/bm1_train_eval-1488c268d1785eb24191f21c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1793f12a3a814974ee4c7cfc",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "5826e4c5c7aaba373b8567e03a1295f0ece5c3ec607d01ccde77e1c98cf582f5",
+    "checkpoint_bytes": 321561,
+    "asset": "LOCAL-03386",
+    "restore": "B/evaluation/units/bm1_train_eval-1793f12a3a814974ee4c7cfc/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-18e4086679ea188afaf479e5",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "17948ff013ae60c748117f5caac34e4ad1ce95da37e88528d1f66a6436fc117f",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03390",
+    "restore": "B/evaluation/units/bm1_train_eval-18e4086679ea188afaf479e5/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1a566ff9615fe808772908f0",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "ebcbb03605683953fa0ee31363242f6e51e19c69521b3fdbb2e20725bc0a3d57",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03394",
+    "restore": "B/evaluation/units/bm1_train_eval-1a566ff9615fe808772908f0/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1a5a9feb1e211b45945b6415",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "bee1504c041fc45d348276e25177ecd4af954367167eb3aced5f9429f380e31e",
+    "checkpoint_bytes": 324569,
+    "asset": "LOCAL-03398",
+    "restore": "B/evaluation/units/bm1_train_eval-1a5a9feb1e211b45945b6415/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1b4b934512a5f2062c638bc9",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "a675907a59eb663870b988fd9c7a115259a5996c3aac621356c1166f3a922a7d",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03402",
+    "restore": "B/evaluation/units/bm1_train_eval-1b4b934512a5f2062c638bc9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-1c0f1fa5223fa015a4443281",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "73af64289a31d388b7050d29c93798b2faa8a59f7d1039f9851f88f0f837e3c3",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03406",
+    "restore": "B/evaluation/units/bm1_train_eval-1c0f1fa5223fa015a4443281/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2068add3ecc438489c5404a8",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "7b02b89b074d92b94771fd9a4d7cd7af34be958c2d7b6f6bb9b0dcc91d1e9aba",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03410",
+    "restore": "B/evaluation/units/bm1_train_eval-2068add3ecc438489c5404a8/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-214aa279b06ae353c8bc5f16",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "0ad164a7c6ea4fbcf66d5d21c62eca434867fc7078d7d558f87ab613e523645e",
+    "checkpoint_bytes": 804821,
+    "asset": "LOCAL-03414",
+    "restore": "B/evaluation/units/bm1_train_eval-214aa279b06ae353c8bc5f16/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-218ab35518a3af9590b558e8",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "85f0290489570bae1de2afa1a5814a44a3bb16603b8a6c6b3b1aa680e3e1afaa",
+    "checkpoint_bytes": 812053,
+    "asset": "LOCAL-03418",
+    "restore": "B/evaluation/units/bm1_train_eval-218ab35518a3af9590b558e8/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-22564c5e99f7675b0e49e85d",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "d58a80011daeccf69ed730776f53327942fc1e0fe54d9c40af15fa7a0c415ed6",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03422",
+    "restore": "B/evaluation/units/bm1_train_eval-22564c5e99f7675b0e49e85d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2259bbea51c825b20228e18c",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "eb46861753c8c5180cb3eafefb26f8786f3487b55cd45c8967149846b61787fe",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03426",
+    "restore": "B/evaluation/units/bm1_train_eval-2259bbea51c825b20228e18c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-22951e3505312fe43f2696d6",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "44012152f9fbbfc0e867b4cfec0331c2be251bd453334f8815dbdb43b531d16e",
+    "checkpoint_bytes": 804821,
+    "asset": "LOCAL-03430",
+    "restore": "B/evaluation/units/bm1_train_eval-22951e3505312fe43f2696d6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-23d432c8f00d82ab8d381ae2",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "95fca4eabfeef462e23cc49281dea753b3d28d86fb7cbdf98f4f8f7e990b8838",
+    "checkpoint_bytes": 3181,
+    "asset": "LOCAL-03434",
+    "restore": "B/evaluation/units/bm1_train_eval-23d432c8f00d82ab8d381ae2/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-245c834458284fb0c9de58ef",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "810e8683a0d81cf0e7e73e67ce632262ac7216327174cfb519910627f62b4bd0",
+    "checkpoint_bytes": 81775,
+    "asset": "LOCAL-03438",
+    "restore": "B/evaluation/units/bm1_train_eval-245c834458284fb0c9de58ef/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-247c1eebc88248b8ec327df7",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "336c429bed586b93932c660e3ffbe943840ec122eb76b476579c194d1ec3e206",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03442",
+    "restore": "B/evaluation/units/bm1_train_eval-247c1eebc88248b8ec327df7/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-256dc1d0a6779e92d8e27460",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "7972f8e9731e6529a910102125bcb5a428e4a001e763f8ae575e9601457970c7",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03446",
+    "restore": "B/evaluation/units/bm1_train_eval-256dc1d0a6779e92d8e27460/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2602953580dcf6749c829797",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "ee9fce3e6958efa199836ff1e9e576ca3ade97c236d805adb249774dd2df79c1",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03450",
+    "restore": "B/evaluation/units/bm1_train_eval-2602953580dcf6749c829797/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-26257c54fe657be1f87ad625",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "2ad018853d6d9b901d839a5dbefee9ae9f186e8f45ba99f98bac36f6b2899900",
+    "checkpoint_bytes": 806869,
+    "asset": "LOCAL-03454",
+    "restore": "B/evaluation/units/bm1_train_eval-26257c54fe657be1f87ad625/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-270c5eca4934eda9e42a5e3e",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "18be58e076b31deb04dc3a57cfa8177ed8966a4411ba928ea17daa23427521af",
+    "checkpoint_bytes": 22817,
+    "asset": "LOCAL-03458",
+    "restore": "B/evaluation/units/bm1_train_eval-270c5eca4934eda9e42a5e3e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-288819b42d6595ad39031f0f",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "cae6c63cb8a1ee235015b128cc323520f914ee5137f6b737f1713d86d404e8d2",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03462",
+    "restore": "B/evaluation/units/bm1_train_eval-288819b42d6595ad39031f0f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2a193a380ddcb8509c0d1364",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "9c6a8a57c6d06d31f0a52610fcc18677f53b024dd1a3cc1c7d701c142c4f1637",
+    "checkpoint_bytes": 324697,
+    "asset": "LOCAL-03466",
+    "restore": "B/evaluation/units/bm1_train_eval-2a193a380ddcb8509c0d1364/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2a4afde975595d58eb300172",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "128bfa845280cf36b3718f4e4a67fc85cb59cd0d82db1b36443caf5e5a9a3131",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03470",
+    "restore": "B/evaluation/units/bm1_train_eval-2a4afde975595d58eb300172/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2aaa648a67167387c8900b85",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "2f3e9435dd3e6c01a1f4d4bea13facbc333bb5bb5367b1c9aa72914961e0fc8d",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03474",
+    "restore": "B/evaluation/units/bm1_train_eval-2aaa648a67167387c8900b85/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2c55581d1d8d96adee3f081a",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "f8775d48ab3bd61b39e40d902a863631ee85fd46d0c04d1170619196a0cd1285",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03478",
+    "restore": "B/evaluation/units/bm1_train_eval-2c55581d1d8d96adee3f081a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2c88426a8edd8a97dc48986e",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "cfd382089657539a4e827c0fec4f7dc8a8d29e3a0f58bcc0a39dfcf18c71b9d6",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03482",
+    "restore": "B/evaluation/units/bm1_train_eval-2c88426a8edd8a97dc48986e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2faf338e85029951b96cb193",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "a5b252badaa179ceb70cc105b8b4aaa25dc40b4cddd304280e98951d6a553467",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03486",
+    "restore": "B/evaluation/units/bm1_train_eval-2faf338e85029951b96cb193/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2fc4222b7a9bdf9e5f8b6081",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "c44cb9ea3ee67b4b87c217951bedec12255c11b89f6f4222cf266075aefc751c",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03490",
+    "restore": "B/evaluation/units/bm1_train_eval-2fc4222b7a9bdf9e5f8b6081/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-2ffc373801a4603d9e6271ed",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "905494e06894933d1fb18984a1705b24d3dfea429c14ac5d7511f2b3aff1d3d8",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03494",
+    "restore": "B/evaluation/units/bm1_train_eval-2ffc373801a4603d9e6271ed/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-30aae47f3983a434029133b2",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "0e4326edfa1b6fd3b56b56ee48634054c32cfe6f42f28549ffc7e5606e9eb821",
+    "checkpoint_bytes": 7277,
+    "asset": "LOCAL-03498",
+    "restore": "B/evaluation/units/bm1_train_eval-30aae47f3983a434029133b2/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-371435f5aa0808518f2d1333",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "52132346b82e0680b4a338c753ba055fc7d70ce94f8040d88767ec098770b288",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03502",
+    "restore": "B/evaluation/units/bm1_train_eval-371435f5aa0808518f2d1333/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-37327fc3592bcc9b3dac2bef",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "caeeed62e26475f38dc4badb8bea5b0f3b6bb66cc190610f9afe3f73982bfa85",
+    "checkpoint_bytes": 6125,
+    "asset": "LOCAL-03506",
+    "restore": "B/evaluation/units/bm1_train_eval-37327fc3592bcc9b3dac2bef/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-37b71a3ade392f338d180574",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "5bfb5e2ae17959203c6667b279663d823e745ab42c8637ed619ed55ca3245db7",
+    "checkpoint_bytes": 320025,
+    "asset": "LOCAL-03510",
+    "restore": "B/evaluation/units/bm1_train_eval-37b71a3ade392f338d180574/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-38689f28353b2737c23c76e3",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "93d5f6a7b790dff9861b3df00c28b4efdf42bc789125f1f9b54ad61add4abe10",
+    "checkpoint_bytes": 23329,
+    "asset": "LOCAL-03514",
+    "restore": "B/evaluation/units/bm1_train_eval-38689f28353b2737c23c76e3/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-38d482e5af4e213ca1017af3",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "91287225a2f1e95746deab4caeac6f5db8f86e02cec7eef676d044cc64005a74",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03518",
+    "restore": "B/evaluation/units/bm1_train_eval-38d482e5af4e213ca1017af3/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-398bd5d6cb2b212e674f3b26",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "856916e29b90593f632aa4b44a14b34483ca3200dbebed9029edb92aa424e882",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03522",
+    "restore": "B/evaluation/units/bm1_train_eval-398bd5d6cb2b212e674f3b26/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-3d14d918fe9f20fea5863d8c",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "4db4718611fdc67599808e789d5b916866dd6c1394154246e8ff8840574615ec",
+    "checkpoint_bytes": 114481,
+    "asset": "LOCAL-03526",
+    "restore": "B/evaluation/units/bm1_train_eval-3d14d918fe9f20fea5863d8c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-3d66179cf89384c6dc939c82",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "13813152ae3fecefaaaf7b7fab9cf1f848e7b3c57960034eddb37d0a594912fc",
+    "checkpoint_bytes": 83567,
+    "asset": "LOCAL-03530",
+    "restore": "B/evaluation/units/bm1_train_eval-3d66179cf89384c6dc939c82/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-3d6e0fd0d41f873109f16b9c",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "43acbb1c95515cc4103e7389d08f734960aaaf2181950d736fca9f25d78de6b3",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03534",
+    "restore": "B/evaluation/units/bm1_train_eval-3d6e0fd0d41f873109f16b9c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-3d7e92ac0cb18c08ca33d901",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "7c53fe5936a1811e7c721db57048db76e802f1f761984315f4cfbbf04fd3d545",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03538",
+    "restore": "B/evaluation/units/bm1_train_eval-3d7e92ac0cb18c08ca33d901/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-41120f7bcff66eef0e6705e5",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8762c78b08187cb8d40cbe07b6fbf633d702731be06c3a5ceb6e3f276aa914ae",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03542",
+    "restore": "B/evaluation/units/bm1_train_eval-41120f7bcff66eef0e6705e5/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-42a684773fe0e6719e7eb45f",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1fbb2464fc65e4145c422fb021d397443fe95eedbf0f4a4439188b95c7f54d23",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03546",
+    "restore": "B/evaluation/units/bm1_train_eval-42a684773fe0e6719e7eb45f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-42d64694071aa413826f27b9",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "da3907cfd711c3691335e3a17a3e12340cc2dd6ef888ce80ba43fb0a25117316",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03550",
+    "restore": "B/evaluation/units/bm1_train_eval-42d64694071aa413826f27b9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-43e7f3967b26a3c6e1afc480",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "0117e6944ff55e64c4be1a04854d94cc1d602302c847fbe15941b8a0395023e5",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03554",
+    "restore": "B/evaluation/units/bm1_train_eval-43e7f3967b26a3c6e1afc480/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-45285a75b23081496e4461d0",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8adc8e0f1666c42451801abd63f069469982f995d1ecf150151a8411ed05e4ce",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03558",
+    "restore": "B/evaluation/units/bm1_train_eval-45285a75b23081496e4461d0/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-47980d26cc1132db199c05b3",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "749fcbe828cfe66ef973815353d8a27f9b5d05defa3cb8396c849f4288552ed7",
+    "checkpoint_bytes": 4973,
+    "asset": "LOCAL-03562",
+    "restore": "B/evaluation/units/bm1_train_eval-47980d26cc1132db199c05b3/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-47bc3c11b0de6364bfa390b9",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "dc241cb8bbfa9e2f7541319fc3ad51242c491af21ea5aa0c3eba1594d9148f68",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03566",
+    "restore": "B/evaluation/units/bm1_train_eval-47bc3c11b0de6364bfa390b9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-49aba19e47272d369cffc507",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "b61cf39b7064e526ebcdd9d6508779ee1c0d78250880a80ed59a87ad7092270f",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03570",
+    "restore": "B/evaluation/units/bm1_train_eval-49aba19e47272d369cffc507/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-4b9fee90b64d50256f9a4cf6",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "3087b64a491a48439ca80e3f9ab47bfc23a18c9229b37912198b4839d793b1aa",
+    "checkpoint_bytes": 25185,
+    "asset": "LOCAL-03574",
+    "restore": "B/evaluation/units/bm1_train_eval-4b9fee90b64d50256f9a4cf6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-4bd0cf78c3c4cdfe0147db80",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "99c8c32f2e15b9d61ead8c63ea6941dede64d8064281d51e60fdd6fe48d8db36",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03578",
+    "restore": "B/evaluation/units/bm1_train_eval-4bd0cf78c3c4cdfe0147db80/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-4d3f4ac8e5b37f8a4a1a203f",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "2990ea2a6b75beb741503d418ebe8df264b4e8dc85dd5a0fc2df267e0d3ddcfc",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03582",
+    "restore": "B/evaluation/units/bm1_train_eval-4d3f4ac8e5b37f8a4a1a203f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-4f2fbf83eece5db663c69cc8",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "872f28fa5028da3b5c86a2f8859e78a9ff7220e9bb5afcf2e9fd149c429a97db",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03586",
+    "restore": "B/evaluation/units/bm1_train_eval-4f2fbf83eece5db663c69cc8/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-4fad3cea12cf35e81f719823",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "bf895834a6ada9b2cfe18faac1e83c59300a376170d35aea55bc021ff00e6b9f",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03590",
+    "restore": "B/evaluation/units/bm1_train_eval-4fad3cea12cf35e81f719823/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-523a12587698ea9489973021",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "cc72b5dab8c95b7960bf54d0b2e083423759577482d7e0c95214586ea083b63e",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03594",
+    "restore": "B/evaluation/units/bm1_train_eval-523a12587698ea9489973021/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-532f29b49c193feee10df947",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "8f439f1125ddb3b45acad979d00aabc852ea4cb3b354190b6745781a916d7d3c",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03598",
+    "restore": "B/evaluation/units/bm1_train_eval-532f29b49c193feee10df947/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-53c2a5b79b1f811881499b2a",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "847b7990b5d66739afaf54a06db50dece72e7358d4b628be44b52d7f4a913ecf",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03602",
+    "restore": "B/evaluation/units/bm1_train_eval-53c2a5b79b1f811881499b2a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-53e6f285b76ae20380015cbc",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "afe95309166a74b9caa0b93725fe87ca163596b16687674eb2ca11939b196c83",
+    "checkpoint_bytes": 24673,
+    "asset": "LOCAL-03606",
+    "restore": "B/evaluation/units/bm1_train_eval-53e6f285b76ae20380015cbc/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-53ff8c6da4719cbe5e2e7542",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6134493512b7c02eae9b9c047c000e36b75d736e8867bfe49545b18678ac679d",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03610",
+    "restore": "B/evaluation/units/bm1_train_eval-53ff8c6da4719cbe5e2e7542/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-5491a94ee7d6e23fc10ea6ac",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "b88812bfafc03020fe50a398e2c91a488b61c6f5e15a374d6eb5057655d4e30b",
+    "checkpoint_bytes": 6125,
+    "asset": "LOCAL-03614",
+    "restore": "B/evaluation/units/bm1_train_eval-5491a94ee7d6e23fc10ea6ac/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-55c55143fbf3883132eae1df",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "d282529e5f007ee9ce14874fb51380d4444d5f1519921d9848a0421cb1933504",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03618",
+    "restore": "B/evaluation/units/bm1_train_eval-55c55143fbf3883132eae1df/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-5698edc33fcbb6680e26017d",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "74f5827012369115e1399e64492d7f1a68d4ab3afb8f5fc7fb93245caef34500",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03622",
+    "restore": "B/evaluation/units/bm1_train_eval-5698edc33fcbb6680e26017d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-5776e4ff6159a6eb04625eb7",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "e95af1b64f9da5f48a291ce1bfb101e340a5d95823b5ad172a27b1f73f4f0054",
+    "checkpoint_bytes": 23329,
+    "asset": "LOCAL-03626",
+    "restore": "B/evaluation/units/bm1_train_eval-5776e4ff6159a6eb04625eb7/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-59d3daacbad7b280c5b4f02d",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "afead0ef6ddd62f7902ad01fc2719857446ce34285373ebfff9df6c212cb5c1f",
+    "checkpoint_bytes": 804821,
+    "asset": "LOCAL-03630",
+    "restore": "B/evaluation/units/bm1_train_eval-59d3daacbad7b280c5b4f02d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-5b7b11239b1701f131f810a5",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "2222e0bbe824eeefa6f1b0cc00e31bb4d578c8b4de6dc9a5e883f803bcdfe241",
+    "checkpoint_bytes": 814101,
+    "asset": "LOCAL-03634",
+    "restore": "B/evaluation/units/bm1_train_eval-5b7b11239b1701f131f810a5/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-60e6305e04f5d08c489a0080",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "a9caf226699a6926baa63ffdca882d2ae01769b20a992eb16e531cf372bd083d",
+    "checkpoint_bytes": 324569,
+    "asset": "LOCAL-03638",
+    "restore": "B/evaluation/units/bm1_train_eval-60e6305e04f5d08c489a0080/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-60e8ee0722dcd8a61e509ee6",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e17b090194beebf5e829aec774a91bae55baa7bc0e257540810f62d20248609b",
+    "checkpoint_bytes": 83567,
+    "asset": "LOCAL-03642",
+    "restore": "B/evaluation/units/bm1_train_eval-60e8ee0722dcd8a61e509ee6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-61c83e235b34486675769f13",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "816b8aeaa0ae581fad517ead19e717846a035c4f094ed4d7fab2021dd37e8838",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03646",
+    "restore": "B/evaluation/units/bm1_train_eval-61c83e235b34486675769f13/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-621a5b346a23c97c39d30ce4",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6fd16a6e280dbd2cd28d5cf00312590342fb1f178822cf2de4ea52efb43311d1",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03650",
+    "restore": "B/evaluation/units/bm1_train_eval-621a5b346a23c97c39d30ce4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-62e50b5c70f573516708df29",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "b44b7f046347e2ec1c937bb9ffadfff80f10c9b4ad1f58b7e43cda4a31996010",
+    "checkpoint_bytes": 806869,
+    "asset": "LOCAL-03654",
+    "restore": "B/evaluation/units/bm1_train_eval-62e50b5c70f573516708df29/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-6340a60015cd01fc87e6c8a8",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "f48616d07d696263f207136398807484a15027c22d59bccb0249af32ebc2d79d",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03658",
+    "restore": "B/evaluation/units/bm1_train_eval-6340a60015cd01fc87e6c8a8/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-63c91009421d809a3a5e783c",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "9eddcb6dc93c03c1a67d0fa42e6c8181cee441497b728d4428a0cc44b872df87",
+    "checkpoint_bytes": 324569,
+    "asset": "LOCAL-03662",
+    "restore": "B/evaluation/units/bm1_train_eval-63c91009421d809a3a5e783c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-645c3e47a5a2248e122f4879",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "34554d002cbd2c6a0e1c6290269304768c398b5533aafd32dc971ddf0b47b392",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03666",
+    "restore": "B/evaluation/units/bm1_train_eval-645c3e47a5a2248e122f4879/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-664ccf1d0f2b345806eac006",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "24b1c8772fe4e4f5d5ce38439ff2491037b432ffaee454a3611b9179854e8fa7",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03670",
+    "restore": "B/evaluation/units/bm1_train_eval-664ccf1d0f2b345806eac006/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-66aec1e30f2f6cd55972a236",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8059899f4f6e636142a0c28c6a6862326d753f294df7cd92ab5a2545aabb3fcc",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03674",
+    "restore": "B/evaluation/units/bm1_train_eval-66aec1e30f2f6cd55972a236/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-68446badd7cb01a55a500d3e",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e57d4a21932636774148373719c4e8d5ad7a9c35155f6a7a3f6a29a0bbc64e87",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03678",
+    "restore": "B/evaluation/units/bm1_train_eval-68446badd7cb01a55a500d3e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-68ca154415c4160cbf63e87a",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "ea9ca41b67592a7d2fadb5a99cc8466064e0879242c32102fd7adb1e5973f3f6",
+    "checkpoint_bytes": 804821,
+    "asset": "LOCAL-03682",
+    "restore": "B/evaluation/units/bm1_train_eval-68ca154415c4160cbf63e87a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-69ccc24e93c45ea82e69a602",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "62ef92295b9bad3b93afc48c661dd4cb776fcc5fd927031b268949f6810dd643",
+    "checkpoint_bytes": 94319,
+    "asset": "LOCAL-03686",
+    "restore": "B/evaluation/units/bm1_train_eval-69ccc24e93c45ea82e69a602/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-69fb4461d1ffd789a9567ded",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8b12060f65ba24afc3230e35c9a2edde9b67cda7a459eadecd1c2851e0051aab",
+    "checkpoint_bytes": 3821,
+    "asset": "LOCAL-03690",
+    "restore": "B/evaluation/units/bm1_train_eval-69fb4461d1ffd789a9567ded/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-6a03ce7e026b5d0f270ea9a4",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "37699e5174bd33de1faf498550c7fa38ebf43366ab567ef2ef504cb7c7619259",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03694",
+    "restore": "B/evaluation/units/bm1_train_eval-6a03ce7e026b5d0f270ea9a4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-6a60630c7eaa76444475da3b",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1c6935c2ce6a60a58d544196e89d87bbe6af24aa3bf01b0791d5619986c4f513",
+    "checkpoint_bytes": 113713,
+    "asset": "LOCAL-03698",
+    "restore": "B/evaluation/units/bm1_train_eval-6a60630c7eaa76444475da3b/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-6d54736e83ccc571fde01384",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "26d5e4870477b6f77ec58bcfb42dfb21907318600d9a4da7ade50909044e685d",
+    "checkpoint_bytes": 24673,
+    "asset": "LOCAL-03702",
+    "restore": "B/evaluation/units/bm1_train_eval-6d54736e83ccc571fde01384/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-6fbd70124a6205866e4a3bc1",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "9b9191c10b1d9863178fe59b600163575e1538bf81c51a02c72f0d948a4b30d5",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03706",
+    "restore": "B/evaluation/units/bm1_train_eval-6fbd70124a6205866e4a3bc1/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-704eeadcf64be52c9fe96712",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "82e9ea8ced00472157d630e8ee1ebd189e09e435762483032e00456c29247f18",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03710",
+    "restore": "B/evaluation/units/bm1_train_eval-704eeadcf64be52c9fe96712/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-705e981901d2de5ab6eda3c9",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6797321ea999346fa9866cbb17d0f095355aa73e56875a0d7c19c5edba39ca53",
+    "checkpoint_bytes": 81775,
+    "asset": "LOCAL-03714",
+    "restore": "B/evaluation/units/bm1_train_eval-705e981901d2de5ab6eda3c9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-74ba455634313154a679c26a",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "2fc1fc09122a0c86d802f79f99a53b87a6dacb1173338377541fb530ab7e293a",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03718",
+    "restore": "B/evaluation/units/bm1_train_eval-74ba455634313154a679c26a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-7771144d796817627c5afdbe",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "94029eeef6f08a93b21312e8ce85a3b77f8962ffd32f3ea468a5c10020982d62",
+    "checkpoint_bytes": 22817,
+    "asset": "LOCAL-03722",
+    "restore": "B/evaluation/units/bm1_train_eval-7771144d796817627c5afdbe/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-77bff89453db65e8680210e4",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "fb8fabf92b87c897ad53a61451406bcfbd79425ebbef7b1d85167e8370976f86",
+    "checkpoint_bytes": 114481,
+    "asset": "LOCAL-03726",
+    "restore": "B/evaluation/units/bm1_train_eval-77bff89453db65e8680210e4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-77d230a94ede675b9da82a6f",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "dd9508c7a3f378971cc44e6b3fab23aac5c753d54dd60a71ee1697ac0c8966ed",
+    "checkpoint_bytes": 324569,
+    "asset": "LOCAL-03730",
+    "restore": "B/evaluation/units/bm1_train_eval-77d230a94ede675b9da82a6f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-784948aa6caa8dad81ff7161",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "2df303d9ce4baf6744ad9be6c4bc175e5d2642daa85f604cb113fc4f425fe36e",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03734",
+    "restore": "B/evaluation/units/bm1_train_eval-784948aa6caa8dad81ff7161/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-786de3cd1e089744e1192774",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "f352fe2c3970ec5c6a0e91254c3f4c9fbae8a6998df0190c9be5cd5ce146d92a",
+    "checkpoint_bytes": 330777,
+    "asset": "LOCAL-03738",
+    "restore": "B/evaluation/units/bm1_train_eval-786de3cd1e089744e1192774/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-79650180fb78cf8d63bb5330",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "5a07ed73d33bdaeff4d77f8a1b39a3cf767cf572e31c1ab8fb1d87bee3561b7e",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03742",
+    "restore": "B/evaluation/units/bm1_train_eval-79650180fb78cf8d63bb5330/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-79bd124a850b84897f193703",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "bab957c2fe43fcfe8781e37d9f38f4329ada95ccf20af58419e3be4fa69d62ac",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03746",
+    "restore": "B/evaluation/units/bm1_train_eval-79bd124a850b84897f193703/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-7be1cf465f0e747a7ddc818a",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "ae9b84c65ca559f3a224454a0a71be98a52707d92bee1e6e53e98ef5d7e5bcf0",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03750",
+    "restore": "B/evaluation/units/bm1_train_eval-7be1cf465f0e747a7ddc818a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-7d6fcb6fb4454b09721634f1",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "c54fbf9333f2bb9a573807a17acd0c86a39f96c02077c297660f357152523efd",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03754",
+    "restore": "B/evaluation/units/bm1_train_eval-7d6fcb6fb4454b09721634f1/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-7e2bf29c47dec42ece7f0ec4",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "84749f6cca0bf502db7773829b575516594de25f79107e13b9fe15b58ba559a1",
+    "checkpoint_bytes": 23329,
+    "asset": "LOCAL-03758",
+    "restore": "B/evaluation/units/bm1_train_eval-7e2bf29c47dec42ece7f0ec4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-7fa99e82d9b0188cf5d24c41",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1cda6abe4f014439ef06fed5975454cfa5d10bdd444c7193c068222c050b2fdf",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03762",
+    "restore": "B/evaluation/units/bm1_train_eval-7fa99e82d9b0188cf5d24c41/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-8110223ebfdf400c7970b46d",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "15a2e8047b3d7f34e974cac0f60ccc608281787038945a897dfcab51eff49fb7",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03766",
+    "restore": "B/evaluation/units/bm1_train_eval-8110223ebfdf400c7970b46d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-8183e2147e5f6b97fa169c55",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "74852fa73c543539030ccad47d83ab1adaebfcb6b94fa42a050e37606dcc2241",
+    "checkpoint_bytes": 814101,
+    "asset": "LOCAL-03770",
+    "restore": "B/evaluation/units/bm1_train_eval-8183e2147e5f6b97fa169c55/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-81b13e4e5195c4cc39b5f7d0",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1d26e0e4b311769138d084aee2ec84c01ab77eab5789a9dc48d948b5436c7d3f",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03774",
+    "restore": "B/evaluation/units/bm1_train_eval-81b13e4e5195c4cc39b5f7d0/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-823256a3ffc33e8d92c0735d",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "3796256b260936417cda2ca05c46bcc220001f6a37c8aa1ddd1be3cf098f46ad",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03778",
+    "restore": "B/evaluation/units/bm1_train_eval-823256a3ffc33e8d92c0735d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-82c99ccf576a6453b64edd36",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6a2c0584129a44a3bf037f42195e79a8f62d1ae10a623935117d47817760aaef",
+    "checkpoint_bytes": 81775,
+    "asset": "LOCAL-03782",
+    "restore": "B/evaluation/units/bm1_train_eval-82c99ccf576a6453b64edd36/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-858ef679d4844cd9b43e9cbe",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "5df670058ba7457526d72548d424baf08900bbf8e2e878a1c6270c24072812e1",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03786",
+    "restore": "B/evaluation/units/bm1_train_eval-858ef679d4844cd9b43e9cbe/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-87a8ef765b0a289cd022b83c",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "b2c68380ba2f7bd595972c07310681eabf53df7e00fa6ffd088da295d0a1b61f",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03790",
+    "restore": "B/evaluation/units/bm1_train_eval-87a8ef765b0a289cd022b83c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-8a0cfc40cda6845d064440f0",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1ba5fd85c84f15e76d766e526fd9061e165bff99eadc5fe5ce3a61fb78b476d3",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03794",
+    "restore": "B/evaluation/units/bm1_train_eval-8a0cfc40cda6845d064440f0/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-8d2b5d9eb26b2184bda7e785",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "d8e0225501fd220f27252fdb06adc6a7b81a7ed207ea153711cf19e6f33a39c0",
+    "checkpoint_bytes": 24673,
+    "asset": "LOCAL-03798",
+    "restore": "B/evaluation/units/bm1_train_eval-8d2b5d9eb26b2184bda7e785/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-8e20b37ac5a2e2cdb046fe44",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8f954834b8e697164c799f355207836ddb9e2ef94ad96793709a4d0f1588f820",
+    "checkpoint_bytes": 4973,
+    "asset": "LOCAL-03802",
+    "restore": "B/evaluation/units/bm1_train_eval-8e20b37ac5a2e2cdb046fe44/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-9091ff3eb9d569e1a93e9d52",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "09cde05c0450ee2730092357c8af3748076d3856c55bf99e3ce7a4b9660e6e93",
+    "checkpoint_bytes": 7277,
+    "asset": "LOCAL-03806",
+    "restore": "B/evaluation/units/bm1_train_eval-9091ff3eb9d569e1a93e9d52/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-918ab1bc5b0586359a2ed9ab",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "23b613c8832771a6f8469c929ec36d92b9475397e95b68df22c333cfa524580d",
+    "checkpoint_bytes": 321561,
+    "asset": "LOCAL-03810",
+    "restore": "B/evaluation/units/bm1_train_eval-918ab1bc5b0586359a2ed9ab/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-91fc29fefa95f20266d817bb",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8dad1476e67fc854ad45b611755cb712b9fe24afdc5f343e9e3167c7fcf517c7",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03814",
+    "restore": "B/evaluation/units/bm1_train_eval-91fc29fefa95f20266d817bb/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-92d9f4786b6df2a3149f0368",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "0e32b0528621519f4f6436c8285d92f6b2996cf8662a34d18a92445dad1d4120",
+    "checkpoint_bytes": 25185,
+    "asset": "LOCAL-03818",
+    "restore": "B/evaluation/units/bm1_train_eval-92d9f4786b6df2a3149f0368/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-932aa22e654a575e8d3bc946",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "f36ece5294beda568866fe1c5d87dec3d636e8e053d20cbc73042b9ef5113e90",
+    "checkpoint_bytes": 806869,
+    "asset": "LOCAL-03822",
+    "restore": "B/evaluation/units/bm1_train_eval-932aa22e654a575e8d3bc946/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-93544bdd9649a7f59edb9951",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "3456a22445c2ddf4b75e65660834cb0b388ffdd6926b1b180fe3dd15b973e0ad",
+    "checkpoint_bytes": 320025,
+    "asset": "LOCAL-03826",
+    "restore": "B/evaluation/units/bm1_train_eval-93544bdd9649a7f59edb9951/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-93dcc78a3a8410b777c1ad24",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "0532649b025f47254ee1d52c94e02fcb50c4f78dcac6ecb4e9a6a9e5046081ee",
+    "checkpoint_bytes": 7277,
+    "asset": "LOCAL-03830",
+    "restore": "B/evaluation/units/bm1_train_eval-93dcc78a3a8410b777c1ad24/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-93fee6c2f295ffa55d888183",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "33547e2daf2405b1b918fc34ec9c25b92dc05fdfa297bcb77ef56d43c37492ea",
+    "checkpoint_bytes": 6125,
+    "asset": "LOCAL-03834",
+    "restore": "B/evaluation/units/bm1_train_eval-93fee6c2f295ffa55d888183/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-959fe506a44ae31816c2ef0c",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "91d9154c1d1c70f14ac534f8fe3d6c00cb383285b585832f7749d3ad25fdbd05",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-03838",
+    "restore": "B/evaluation/units/bm1_train_eval-959fe506a44ae31816c2ef0c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-969aa28fd81c4e5f4537edd4",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "da9f460e26dcebad9bcb11c40e8c86591c4d398cbbacf48f62cdb62d690a045d",
+    "checkpoint_bytes": 812053,
+    "asset": "LOCAL-03842",
+    "restore": "B/evaluation/units/bm1_train_eval-969aa28fd81c4e5f4537edd4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-97b0d6e930475f59c1bbd78d",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "abb084326db17c9970f33b313fa921d104264d3b45001515e0e63cb4e5dd4226",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03846",
+    "restore": "B/evaluation/units/bm1_train_eval-97b0d6e930475f59c1bbd78d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-98229872945bcfb3d502ae02",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "9dad8b1cb3519151f06114ff099c4a0c0bd847e6004a8beae1e4193f6bdb111b",
+    "checkpoint_bytes": 119089,
+    "asset": "LOCAL-03850",
+    "restore": "B/evaluation/units/bm1_train_eval-98229872945bcfb3d502ae02/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-98bc824a0b681adeb76d88fd",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "3ecc861da06767806e3ff247318c1367a002833efa4ffef1de7718747699c2ab",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03854",
+    "restore": "B/evaluation/units/bm1_train_eval-98bc824a0b681adeb76d88fd/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-9a6e6a0185a18263f2e26d56",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "08170b05b34a362bb999edeee850a106ad53ef6d945f96e196eb8e608d7382a2",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03858",
+    "restore": "B/evaluation/units/bm1_train_eval-9a6e6a0185a18263f2e26d56/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-9b9c232c3b6294a69699022c",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "da4ae6db60c6b83dafd899c86aff90e5ce2656fcb0c2a8e0132f27f43c0737a4",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03862",
+    "restore": "B/evaluation/units/bm1_train_eval-9b9c232c3b6294a69699022c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-9f99b53d0989a0c661a28549",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "8d3e40d105eb8eae31083202ca46a282996c86c23d2f4b3dc09be7bb9a884f4b",
+    "checkpoint_bytes": 94319,
+    "asset": "LOCAL-03866",
+    "restore": "B/evaluation/units/bm1_train_eval-9f99b53d0989a0c661a28549/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a0aeba93ae69c9533f1c702b",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "dc2bdf9e5a4547ce1df6b631b9e772196fba5757f5a3eae8f36756ee4c5502b7",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03870",
+    "restore": "B/evaluation/units/bm1_train_eval-a0aeba93ae69c9533f1c702b/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a1c6d92ee6d360a00166ec44",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "715bca630c7e725f9ffefebd4026c2ebdb1dc8f5926f315e823b1e6c24fe0969",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03874",
+    "restore": "B/evaluation/units/bm1_train_eval-a1c6d92ee6d360a00166ec44/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a25552f561232d6fabbe141a",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "3acbf200e1cc96b5053f9ed1fe4e3eba28c0cf557b111f9903af2cb2a8cd20f7",
+    "checkpoint_bytes": 81775,
+    "asset": "LOCAL-03878",
+    "restore": "B/evaluation/units/bm1_train_eval-a25552f561232d6fabbe141a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a34c8367dbf64738f86c4076",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "375d2e669010db2d3002e29dff0566f83bb5b39bc8733578ca5d001d994b1dd6",
+    "checkpoint_bytes": 113713,
+    "asset": "LOCAL-03882",
+    "restore": "B/evaluation/units/bm1_train_eval-a34c8367dbf64738f86c4076/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a4206b4efe83052c4b2ee1b4",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "cb5ec0cb809a0ad11e7cef475dc7801be44bda77838e0087490e83a1268c590b",
+    "checkpoint_bytes": 94319,
+    "asset": "LOCAL-03886",
+    "restore": "B/evaluation/units/bm1_train_eval-a4206b4efe83052c4b2ee1b4/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a57e16246331c902d43ed3d6",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "200fa1be51824ee115338c95fbfc39c061ab20aa63c68af0ed81791fcdc95796",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-03890",
+    "restore": "B/evaluation/units/bm1_train_eval-a57e16246331c902d43ed3d6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a5fd422f3e4e3b5cb787cb9c",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "d5585f55e78a3caaa418b8c1156e779ee6e5fc08839e887ac7c1cfe19516ef32",
+    "checkpoint_bytes": 22817,
+    "asset": "LOCAL-03894",
+    "restore": "B/evaluation/units/bm1_train_eval-a5fd422f3e4e3b5cb787cb9c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a6c7c534a7ac9d4c8b11d220",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "aad2febf6aa8464397b1cf30b60441b5a8cfd067fd5e5b22a9a9557159b42735",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03898",
+    "restore": "B/evaluation/units/bm1_train_eval-a6c7c534a7ac9d4c8b11d220/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a7215eddd716478ee7474637",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "5721f79449c2ef9c5dcd6ea9715d1b98fe8877360f1e751a90177b91cd8725a2",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-03902",
+    "restore": "B/evaluation/units/bm1_train_eval-a7215eddd716478ee7474637/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a7a9fd9bcdebf323d4dda8c3",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "12c6bd11e4b1ef63f63111f48c718d1991912e5300800a31c357c2e6d87cc938",
+    "checkpoint_bytes": 804821,
+    "asset": "LOCAL-03906",
+    "restore": "B/evaluation/units/bm1_train_eval-a7a9fd9bcdebf323d4dda8c3/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-a87491b4556e89937d3e221c",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "9bbbc3fd73e880d5543a0e1006394b8fb1c351847a7ca06bfaebdeec41ad8ea2",
+    "checkpoint_bytes": 3821,
+    "asset": "LOCAL-03910",
+    "restore": "B/evaluation/units/bm1_train_eval-a87491b4556e89937d3e221c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-aa42e272febcd8367e877a92",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "14b9ebf67e969ece10d9a18a1450421baea48c6807043768e340bcbf514ec2a9",
+    "checkpoint_bytes": 6125,
+    "asset": "LOCAL-03914",
+    "restore": "B/evaluation/units/bm1_train_eval-aa42e272febcd8367e877a92/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-aaa403170601c297f5a1b21b",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "b0727754484721a5da7a2019b94bf06d2ec38482ae4698dc581dee3d224d3537",
+    "checkpoint_bytes": 804821,
+    "asset": "LOCAL-03918",
+    "restore": "B/evaluation/units/bm1_train_eval-aaa403170601c297f5a1b21b/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-ab7a7850822aebc33b357719",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "c7969146e31c1e88113647c3e2c51970b25f9659d3a22328a5d8a320a66beccb",
+    "checkpoint_bytes": 23329,
+    "asset": "LOCAL-03922",
+    "restore": "B/evaluation/units/bm1_train_eval-ab7a7850822aebc33b357719/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-ad7ec4e4530c44fbbe3f1771",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "7933621db6353143edc824d3148af7a34f46d4840930b517ee715a4e355ba6d2",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03926",
+    "restore": "B/evaluation/units/bm1_train_eval-ad7ec4e4530c44fbbe3f1771/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-aeb63bbbba717def96dc1a52",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "901b66db97822b0a1d1ad8a0c3cc3bb57b45196bcab6a8edfe4c091f27db094f",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03930",
+    "restore": "B/evaluation/units/bm1_train_eval-aeb63bbbba717def96dc1a52/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-aecc681fdfb9bfe104ac9665",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "4baa3fd8c9f71692c14c2a301eebf98960d575903a8873ce541cac242aa3442b",
+    "checkpoint_bytes": 114481,
+    "asset": "LOCAL-03934",
+    "restore": "B/evaluation/units/bm1_train_eval-aecc681fdfb9bfe104ac9665/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-affa2e428a99dd7449ec58fa",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "edc1546a47c12012b27699a181ac1314679602a09280b06049f613b653ccf28f",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-03938",
+    "restore": "B/evaluation/units/bm1_train_eval-affa2e428a99dd7449ec58fa/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b0c3c0003bc35d50fda03055",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "86a061e342c19a60b47e10fbf64ff0eec8deb36fc2833562c4a4511af9a61e18",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-03942",
+    "restore": "B/evaluation/units/bm1_train_eval-b0c3c0003bc35d50fda03055/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b10a85757b666e5af8e34978",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1693c63fc0202642cf4f1ecd6684e9a3e6eca784f3a607e7056a370ac60da391",
+    "checkpoint_bytes": 83567,
+    "asset": "LOCAL-03946",
+    "restore": "B/evaluation/units/bm1_train_eval-b10a85757b666e5af8e34978/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b2e24752fe964b44ea3449a6",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "64ded984971dd37ef5ba98573e3f21682181cb36d4811200a402c5891867d50f",
+    "checkpoint_bytes": 23329,
+    "asset": "LOCAL-03950",
+    "restore": "B/evaluation/units/bm1_train_eval-b2e24752fe964b44ea3449a6/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b31b6277709433f0b8540e00",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "4412bc0573ca78c1d891b74841dfd099825026ea0234c8047db1149cbd23755d",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-03954",
+    "restore": "B/evaluation/units/bm1_train_eval-b31b6277709433f0b8540e00/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b3399cd21fbfc0435640c8f9",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "0c03eb7e145c6145c3fd6f72be4a26fa56a3d9bcda4dc2ee1a51651353afdd12",
+    "checkpoint_bytes": 25185,
+    "asset": "LOCAL-03958",
+    "restore": "B/evaluation/units/bm1_train_eval-b3399cd21fbfc0435640c8f9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b460fb5433817cb76a33f2ff",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "ff723194a682b3b83e132c92dd8e912193a2b55e0640628d83e5521e1dc748f6",
+    "checkpoint_bytes": 3181,
+    "asset": "LOCAL-03962",
+    "restore": "B/evaluation/units/bm1_train_eval-b460fb5433817cb76a33f2ff/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b52d323ade93ed955360f926",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "d79be7a69af858c7f32b91c2d0f32bc385980dc1d3d430bfe723994466b4a200",
+    "checkpoint_bytes": 324697,
+    "asset": "LOCAL-03966",
+    "restore": "B/evaluation/units/bm1_train_eval-b52d323ade93ed955360f926/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b61ed15edabc26540be9b4b3",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "2c56261f6790640b78ab49b31ec89509113da13a984ea06af0c95123edfc6a95",
+    "checkpoint_bytes": 24673,
+    "asset": "LOCAL-03970",
+    "restore": "B/evaluation/units/bm1_train_eval-b61ed15edabc26540be9b4b3/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b6b967a3f938743b9aafede2",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "d41a45b30eb2b1a938af5111f478d7310d421207d4095964fe16a1a1cd505449",
+    "checkpoint_bytes": 321561,
+    "asset": "LOCAL-03974",
+    "restore": "B/evaluation/units/bm1_train_eval-b6b967a3f938743b9aafede2/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-b902b44e3538a463c0a84684",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "70f77888313ae1b99d3784c93073a4f6c538f8f2c5cd5d9bad82c51cc7efde7c",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03978",
+    "restore": "B/evaluation/units/bm1_train_eval-b902b44e3538a463c0a84684/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-ba4ee02916283664fdaa9133",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "481e573d319664e203be82ca57423435b26dd6ac118a220af3d3f4d809a265a5",
+    "checkpoint_bytes": 330777,
+    "asset": "LOCAL-03982",
+    "restore": "B/evaluation/units/bm1_train_eval-ba4ee02916283664fdaa9133/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-bc022ffc98c6c11b324b8f74",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "b0fd5feabcd6300c4be3ef2e724565c4662b0dbffd17fe342b0048794bf9f302",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-03986",
+    "restore": "B/evaluation/units/bm1_train_eval-bc022ffc98c6c11b324b8f74/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-bd49a62e7f7e2e77adf9f36f",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "62cd5116a8946a84d566a7b9e42896fd6b059de974cd3d8701b3dacef6e9c855",
+    "checkpoint_bytes": 23329,
+    "asset": "LOCAL-03990",
+    "restore": "B/evaluation/units/bm1_train_eval-bd49a62e7f7e2e77adf9f36f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-be4ea75c6b0d60aa274ad609",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "e4266c1e0ad3c8485174c1e0ad2409ab384813fd93d413b41c667a8f3fc8c5e8",
+    "checkpoint_bytes": 3181,
+    "asset": "LOCAL-03994",
+    "restore": "B/evaluation/units/bm1_train_eval-be4ea75c6b0d60aa274ad609/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-bee8449e9104f288790e1126",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "725d774f2628043da8d868b2a999c7611ac4e684e51f81d5e4004591ee0c3fe0",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-03998",
+    "restore": "B/evaluation/units/bm1_train_eval-bee8449e9104f288790e1126/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-bff15c2a59b2aeadea961a79",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "606e462d9f408633a8df5e9e692abe64e8b6ec935cb6fc4edc9d1fca289a60f1",
+    "checkpoint_bytes": 94319,
+    "asset": "LOCAL-04002",
+    "restore": "B/evaluation/units/bm1_train_eval-bff15c2a59b2aeadea961a79/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-c1f26573efc6a62dc5f73947",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "329d5365746caa6843211f1f128f28d3ad1c776758cab6423771395baad02e5b",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-04006",
+    "restore": "B/evaluation/units/bm1_train_eval-c1f26573efc6a62dc5f73947/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-c229b1d605d309c4c5af4553",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "c1a71b74900bd48ab22a0d9e89c5862a436fb957b97ab9bba1907dd5119d6b85",
+    "checkpoint_bytes": 806869,
+    "asset": "LOCAL-04010",
+    "restore": "B/evaluation/units/bm1_train_eval-c229b1d605d309c4c5af4553/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-c243af3b776faf8785e00345",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "d9d3b221edc41060953f52ed3c84f35acd680ac39f1a4d6a25595205d647f90a",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-04014",
+    "restore": "B/evaluation/units/bm1_train_eval-c243af3b776faf8785e00345/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-c64cd25682da8e7b1d681e58",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "26e400ca9f35a1331d11820c384232d482e05c657bfd0a4dd4c83401a9c62142",
+    "checkpoint_bytes": 24673,
+    "asset": "LOCAL-04018",
+    "restore": "B/evaluation/units/bm1_train_eval-c64cd25682da8e7b1d681e58/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-c6db5fab925450542676670b",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-MEM",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "eb7f0dd3ec57dd060a337df675b44cd41b36f4c34a706ade6ab6cb33101589b9",
+    "checkpoint_bytes": 806869,
+    "asset": "LOCAL-04022",
+    "restore": "B/evaluation/units/bm1_train_eval-c6db5fab925450542676670b/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-ca0e7e3fb623c9e0fa7fcec8",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "363ba56c94cef8d13dd72c3480ade3812f3c817a7f0cce2a516beaf8c47b7dbd",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-04026",
+    "restore": "B/evaluation/units/bm1_train_eval-ca0e7e3fb623c9e0fa7fcec8/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-cb8a85fd0802afdacdfeec2e",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6df5008d7d3c26603850b449bead6a0303afa9d8a37949ad4c0818ca25de23e8",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-04030",
+    "restore": "B/evaluation/units/bm1_train_eval-cb8a85fd0802afdacdfeec2e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-cbab4ed913daa21ca1125c8c",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "fb37fa7074d1d7bdd3c7ba04466cc9b271354d7a9411dc187c7e82193448e316",
+    "checkpoint_bytes": 22817,
+    "asset": "LOCAL-04034",
+    "restore": "B/evaluation/units/bm1_train_eval-cbab4ed913daa21ca1125c8c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-cea1c682d41db1535259cd81",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "eb669340c9a0d725b2463fb1f1198f323bc49c451bdf8a010a703134f3988992",
+    "checkpoint_bytes": 330777,
+    "asset": "LOCAL-04038",
+    "restore": "B/evaluation/units/bm1_train_eval-cea1c682d41db1535259cd81/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-cec3d51f6ad0a017228f0b3e",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "041d69343564e38979f9737f8c7e067abdecbf0bfdb8592a9ba347ccc290f649",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-04042",
+    "restore": "B/evaluation/units/bm1_train_eval-cec3d51f6ad0a017228f0b3e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-cf6db1155a7377e9463f8094",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "86c3c661dc64fc6a9910dc53390e5802259d41aaa0c7f2e2e777b42ee8ea67fa",
+    "checkpoint_bytes": 116017,
+    "asset": "LOCAL-04046",
+    "restore": "B/evaluation/units/bm1_train_eval-cf6db1155a7377e9463f8094/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d124b32bf15f01275122a63c",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "a85c0b31f7209f27eefba45240ae8101275cfba238fbf81f89af4684e8d4144a",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-04050",
+    "restore": "B/evaluation/units/bm1_train_eval-d124b32bf15f01275122a63c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d136b0594518dc6de008428f",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "206da96dde1f5f90a828fed8dd5c4f4bee367f31e259619fd95e0010d90dedc0",
+    "checkpoint_bytes": 83567,
+    "asset": "LOCAL-04054",
+    "restore": "B/evaluation/units/bm1_train_eval-d136b0594518dc6de008428f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d2506fdc8aeb388fb982df01",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "4c95910c23da6edaac68c61cfc98260a98240e9e65fe3569efd1e4464d2fe88f",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-04058",
+    "restore": "B/evaluation/units/bm1_train_eval-d2506fdc8aeb388fb982df01/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d28c96f5cad5e8013a2d6cab",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "5fe5d71e7896beb6e996b6c142a553fcf046ff64aad2b3c3aa64ff9e7160b6b0",
+    "checkpoint_bytes": 814101,
+    "asset": "LOCAL-04062",
+    "restore": "B/evaluation/units/bm1_train_eval-d28c96f5cad5e8013a2d6cab/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d45800d4051703ad13588ce2",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "6338f6f601cc5d0fb8fd984f6544561306346a93ffef511fa58dd85d8bcdb219",
+    "checkpoint_bytes": 22817,
+    "asset": "LOCAL-04066",
+    "restore": "B/evaluation/units/bm1_train_eval-d45800d4051703ad13588ce2/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d540b1603a39acbab4087b36",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1bd35581994ef3022603246be48dd589aadd3e35487e98f0818397036dec6643",
+    "checkpoint_bytes": 3245,
+    "asset": "LOCAL-04070",
+    "restore": "B/evaluation/units/bm1_train_eval-d540b1603a39acbab4087b36/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d654fabcc24edb142bb372a5",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "c306a63ce590764cc785f511904440c1f9a6e714372993619ceb819079c971c2",
+    "checkpoint_bytes": 83567,
+    "asset": "LOCAL-04074",
+    "restore": "B/evaluation/units/bm1_train_eval-d654fabcc24edb142bb372a5/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-d6a1d466ed5c9f5eb626930c",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6b48ae76a7497292924d1d0698e7cda6df9a9e1be88f9abcd3279f09ca4e30b8",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-04078",
+    "restore": "B/evaluation/units/bm1_train_eval-d6a1d466ed5c9f5eb626930c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-dca6712c21aae539d0d4650c",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "a0161226b1366a66eedf35d6a677877cf32dd845c346a34d12ecc7f968ced9c6",
+    "checkpoint_bytes": 3181,
+    "asset": "LOCAL-04082",
+    "restore": "B/evaluation/units/bm1_train_eval-dca6712c21aae539d0d4650c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-dcb8af1fddc0c76342c71d1c",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "1d9a7dcc424aae4c69bd875b98d14c961f727dde8038061d119355b684f6d6c5",
+    "checkpoint_bytes": 3181,
+    "asset": "LOCAL-04086",
+    "restore": "B/evaluation/units/bm1_train_eval-dcb8af1fddc0c76342c71d1c/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-e0e538435917cba2e3d498d7",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "M-CPU",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "6e336434321557dc98e07883f1295982fb111f1df67d015f4433e5b466c9930a",
+    "checkpoint_bytes": 324633,
+    "asset": "LOCAL-04090",
+    "restore": "B/evaluation/units/bm1_train_eval-e0e538435917cba2e3d498d7/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-e21540e7b87b745680afb0b7",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "af7cd565b27c2e097a78af9a4e509c3f71d85858f4271d3a89001fa13660cd21",
+    "checkpoint_bytes": 119089,
+    "asset": "LOCAL-04094",
+    "restore": "B/evaluation/units/bm1_train_eval-e21540e7b87b745680afb0b7/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-e4b407baf4a28490cecf4f15",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "1c7d6499fefe56744d28fa065ab4dcd087a78eb618a280cac7daaf7fde23e2f5",
+    "checkpoint_bytes": 24673,
+    "asset": "LOCAL-04098",
+    "restore": "B/evaluation/units/bm1_train_eval-e4b407baf4a28490cecf4f15/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-e6d4c931c72ba9dcb71e2571",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_balanced",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "f4ade662b798e37e04237861cb341618d2bddd177795f9874d7375caa10fda3e",
+    "checkpoint_bytes": 24161,
+    "asset": "LOCAL-04102",
+    "restore": "B/evaluation/units/bm1_train_eval-e6d4c931c72ba9dcb71e2571/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-e9b36acf0a35090fab1d8e7a",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "6ee993fd71290d0b00b5d406482a57833307eb69c401b7abcdf5e279b2575604",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-04106",
+    "restore": "B/evaluation/units/bm1_train_eval-e9b36acf0a35090fab1d8e7a/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-edeb7ae553790557fc1718ed",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_48",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 48,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "65e7176191d8974922a46fbb6299049158a135c150e4d4aae7c73676cee2f0c2",
+    "checkpoint_bytes": 7277,
+    "asset": "LOCAL-04110",
+    "restore": "B/evaluation/units/bm1_train_eval-edeb7ae553790557fc1718ed/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f172b884ce83ca2f8a728166",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_12",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 12,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "33e5b0f64bdd5adcde0aa596041248e6cdfd1b9f25cf4b82d42d7b7351b6d7df",
+    "checkpoint_bytes": 24097,
+    "asset": "LOCAL-04114",
+    "restore": "B/evaluation/units/bm1_train_eval-f172b884ce83ca2f8a728166/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f2e29cf30b448aa0b408e2f9",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "69b499a29016382b02580ed0fb761a8b1c29148f74dca90ac295e0ffe36701f6",
+    "checkpoint_bytes": 113713,
+    "asset": "LOCAL-04118",
+    "restore": "B/evaluation/units/bm1_train_eval-f2e29cf30b448aa0b408e2f9/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f31e97eb36341f045af3d373",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "525c1ac65f31d246338494c7c255e050765f0c8e950da3e8de54f9b643af3ae9",
+    "checkpoint_bytes": 4973,
+    "asset": "LOCAL-04122",
+    "restore": "B/evaluation/units/bm1_train_eval-f31e97eb36341f045af3d373/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f3cf430773dc22b2216d7667",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "c1a4261369da397ffb849b5325a5ff3c903e3951f6bde60ef2cda6612e21214e",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-04126",
+    "restore": "B/evaluation/units/bm1_train_eval-f3cf430773dc22b2216d7667/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f61f7a1b5cb6e3d0755e0637",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_matched_alibaba",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "a7bfadf14dc7a9caf2bb5dcbffeaa679a4e56c0633546648246b338ecb5d26cf",
+    "checkpoint_bytes": 87215,
+    "asset": "LOCAL-04130",
+    "restore": "B/evaluation/units/bm1_train_eval-f61f7a1b5cb6e3d0755e0637/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f679c515c216a98846864d5e",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "a443793aa13e0863918300d6a5f1d733e4f1852ff4be93c8bfc6faee907626ff",
+    "checkpoint_bytes": 812053,
+    "asset": "LOCAL-04134",
+    "restore": "B/evaluation/units/bm1_train_eval-f679c515c216a98846864d5e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f75f4523cdabc51ffafd49c7",
+    "phase": "B3",
+    "rq": "RQ3",
+    "study": "pooled_full",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "5cc7a956e83df34a47fa59720555bf3b1ed97cf2557d37f90286930668068eed",
+    "checkpoint_bytes": 810005,
+    "asset": "LOCAL-04138",
+    "restore": "B/evaluation/units/bm1_train_eval-f75f4523cdabc51ffafd49c7/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-f8b669509b3ec7cda31f2c8e",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max+mem_max",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "45c247e92155db5b3519f042765e0262c748de413c774c1509b6908e8da92854",
+    "checkpoint_bytes": 324697,
+    "asset": "LOCAL-04142",
+    "restore": "B/evaluation/units/bm1_train_eval-f8b669509b3ec7cda31f2c8e/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-fa14d908fc96474d17f3f17d",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "history_6",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 6,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "dcaf0ca2b1299531655a72914f5ce7537be167c949fa608bdbf520bdc9305c1a",
+    "checkpoint_bytes": 81775,
+    "asset": "LOCAL-04146",
+    "restore": "B/evaluation/units/bm1_train_eval-fa14d908fc96474d17f3f17d/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-faf609202a0370f7caad0641",
+    "phase": "B1",
+    "rq": "RQ2",
+    "study": "global_matched_median",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "895cce3c85ef00c4eec857d14fa0b5696f75c1cdcb6353ec1293a3e133eccf7e",
+    "checkpoint_bytes": 87151,
+    "asset": "LOCAL-04150",
+    "restore": "B/evaluation/units/bm1_train_eval-faf609202a0370f7caad0641/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-fb614159a0345fdd2245c590",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-CPU",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean"
+    ],
+    "targets": [
+      "cpu_mean"
+    ],
+    "sha256": "18c3b699ad2fc6253317269740716076a0f7de1910b0bfcfa07cbdcab7e310d6",
+    "checkpoint_bytes": 324569,
+    "asset": "LOCAL-04154",
+    "restore": "B/evaluation/units/bm1_train_eval-fb614159a0345fdd2245c590/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-fb65f7c972694c05210327b2",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "d97d5187d48861e99c3aa37c865ead9179f2a74c6a0e8fbc27a5fa37b05abed4",
+    "checkpoint_bytes": 116081,
+    "asset": "LOCAL-04158",
+    "restore": "B/evaluation/units/bm1_train_eval-fb65f7c972694c05210327b2/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-fbf1b10940cd5e637fbb410f",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_mem_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "mem_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "a7281edbf60f7e146e3061c5c1ad47082b545f7f869002a26b520af1dbb8ce95",
+    "checkpoint_bytes": 812053,
+    "asset": "LOCAL-04162",
+    "restore": "B/evaluation/units/bm1_train_eval-fbf1b10940cd5e637fbb410f/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-fe5036eaacda09c6e5433bc0",
+    "phase": "B4",
+    "rq": "RQ5",
+    "study": "feat_cpu_max",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "history": 24,
+    "inputs": [
+      "cpu_mean",
+      "mem_mean",
+      "cpu_max"
+    ],
+    "targets": [
+      "cpu_mean",
+      "mem_mean"
+    ],
+    "sha256": "c53120b4c472cb515f14c166e6bf921d79eea136577c728b9a60c1d72b899e5e",
+    "checkpoint_bytes": 812053,
+    "asset": "LOCAL-04166",
+    "restore": "B/evaluation/units/bm1_train_eval-fe5036eaacda09c6e5433bc0/forecast.pt"
+  },
+  {
+    "origin": "phase_b_m1",
+    "node_key": "bm1_train_eval-ff9a053104f0e0379a4c138b",
+    "phase": "B2",
+    "rq": "RQ1",
+    "study": "U-MEM",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "history": 24,
+    "inputs": [
+      "mem_mean"
+    ],
+    "targets": [
+      "mem_mean"
+    ],
+    "sha256": "78973efee11243868bdc20a544ca31db2fa5211d6696544a9c7c2fad1cf4e52b",
+    "checkpoint_bytes": 324569,
+    "asset": "LOCAL-04170",
+    "restore": "B/evaluation/units/bm1_train_eval-ff9a053104f0e0379a4c138b/forecast.pt"
+  }
+]

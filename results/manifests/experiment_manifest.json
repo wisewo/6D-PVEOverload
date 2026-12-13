@@ -1,0 +1,105 @@
+{
+  "dataset": "preprocessed-v1.6",
+  "execution": {
+    "A": "97c2c61032050418bdbaee0d0273adeb33df7d17",
+    "PLUS": "c523a60835fd0c2a378ada1cd7b52e3b1d0a7245",
+    "AX": "41ce36a09e0ff1f95a3395c11b9412a13c7587aa",
+    "BM1": "673d0c6d0edcd05178cb58dfb198859f3d73e15a"
+  },
+  "publication": "73724fe0307299a5cffda80f142c0a7e25481135",
+  "revision": "673d0c6d0edcd05178cb58dfb198859f3d73e15a",
+  "protocol": {
+    "schema": "phase-bm1-v1",
+    "source_commit": "97c2c61032050418bdbaee0d0273adeb33df7d17",
+    "source_config": "bfedaedd5db882bcf41e293e1bc0351d52743d588453e93b0c0081cdb6c232a7",
+    "models": [
+      "persistence",
+      "mlr",
+      "lstm",
+      "patchtst",
+      "itransformer"
+    ],
+    "seeds": [
+      20261209,
+      20261210,
+      20261211
+    ],
+    "sample_seed": 162412,
+    "inference_batch": 512,
+    "servers_per_local_job": 20,
+    "bootstrap": 4999,
+    "minimum_servers": 8,
+    "minimum_windows": 100,
+    "ols_rcond": 1e-12,
+    "histories": [
+      6,
+      12,
+      24,
+      48
+    ],
+    "aux_input_sets": [
+      [
+        "cpu_mean",
+        "mem_mean",
+        "cpu_max"
+      ],
+      [
+        "cpu_mean",
+        "mem_mean",
+        "mem_max"
+      ],
+      [
+        "cpu_mean",
+        "mem_mean",
+        "cpu_max",
+        "mem_max"
+      ]
+    ],
+    "disk_io_excluded_reason": "Absent in preprocessed-v1.6 Parquet files for both Alibaba and Borg"
+  },
+  "options": {
+    "opt_b1_exact_matched_neural": false,
+    "opt_b3_pooled_matched_borg": false,
+    "opt_b5_day6_export": false
+  },
+  "provenance": {
+    "plus_revision": "c523a60835fd0c2a378ada1cd7b52e3b1d0a7245",
+    "plus_manifest_sha256": "e0ededa129336fbbf7d39c9615047fae12c349f7c2ed7144e6fe2e4f0bbc2f4f",
+    "ax_revision": "41ce36a09e0ff1f95a3395c11b9412a13c7587aa",
+    "ax_manifest_sha256": "e5bfc4228248d4be3a54e1ac4f9283504631c3efa951176b7e2d8d1402a4d6f4"
+  },
+  "jobs": 352,
+  "matrix_rows": 426,
+  "original_files": {
+    "checkpoints_index.json": "aec56f811d3c0406fa3e7c8bd03f5ac488d5f5b54404687451a33b960d32bddc",
+    "cross_domain_comparison.csv": "6a10980190585c1366393d81576b5648acf7864640a4f458885d7fa22cc5345d",
+    "figures/b5_horizon_mae.png": "94cf820e3ea87fad50fbc36ba46de6716da475c56aa680274ad42d1c59ca84cb",
+    "figures/b5_peak_underprediction.png": "d637ae84ee4369ea5052c996aa4252e1cbce1d80d2826ce65c7e2087352f7607",
+    "figures/rq1_univariate_multivariate.png": "6b7386193070d95bf89c7f7c428e33f007138c389051098b1be1a2f9bca88f2c",
+    "figures/rq2_local_vs_global.png": "f9fd779d5857fe6b87928a8c51b7405967ef489e6dabea9274c8471237502f28",
+    "figures/rq3_cross_and_pooled.png": "d3632eda35cc58eea80669e08884e0ab400ee5d95db17fca732fe60bcd13b667",
+    "figures/rq4_model_comparison.png": "41a832da899e5c49c7aba6f51c6a869a54891c7a9bd0f2f62512e7630f4d15b1",
+    "figures/rq5_input_features.png": "8862b2523a53572452080191e2e8a7d44d403010999d1f2ee0f258d20f0f219d",
+    "figures/rq5_input_history.png": "c9426ded363be601759a14cd4eca2b31edb370955ca1bd60173b489cd9b4b961",
+    "input_feature_ablation.csv": "88cbd6c0f3da4ef24df5b31f342587a08aa61fa3fd4277a6cda7e86979b0682b",
+    "input_history_ablation.csv": "d935b739c9ce0ba2a1c9ff4718982d725eaacb596661c119900673d8b84a5fa2",
+    "local_global_comparison.csv": "8cd431dc7b953c4f4d0ff71f0d272ba233d475fbaee5e4512b4477bbd519f13f",
+    "local_global_per_server.csv": "949f956834db917d7f147ace0d201162c57a190044bf38dc1ccd176e2280ca5c",
+    "m2_exports_index.json": "438069f05dc81fbf1217e279f60f2776cc3964a50056402564825448dcffaedd",
+    "mlr_workload_strata.csv": "a683e1ff708b9883db875e4dd146d110f6b1a132674ecdf7564f36bf331cfde3",
+    "MODEL1_EXPERIMENT_MATRIX.csv": "f94a02538dd66386ed19902e52e42b6829f43887a54d961ffa1d68dd067ddfd6",
+    "MODEL1_FINAL_RESULTS.md": "e120d9d79bbee094cd7e76c77b7dea90f70ae65b2530a6f875a0087494eba1fd",
+    "model_comparison.csv": "3ec48271f8a5fae68c8a8e2a2b46c13f500e157804283f8241fb4b7462202f76",
+    "peak_forecast_analysis.csv": "b4cab2b51bcda3b802e7aa98cb7c6febd72d3763a0f6bade5d27dc6832e0ac6b",
+    "pooled_learning_comparison.csv": "3f92da7b1f8d0a3a94d9f17dd5faf45f392f8f315c2450ea7ecc5d43ea1604ac",
+    "reused_ax/ABLATION_REPORT.md": "e93398b060b75588f2a25b17aac0eb9704dcb98efca873f26b0718aef28e84db",
+    "reused_ax/architecture_ablation.csv": "d83c93df50bc009f71e2dd990c99fd682354125b4457aa0432e708edde5e21b4",
+    "reused_ax/HYPOTHESIS_RESULTS.md": "72fb3fdf3b44afc7477303aae51f422fe4da311f688ecb4c72107b31d8f7a1f6",
+    "reused_ax/normalization_ablation.csv": "85b2a20535d04738ec71b7847ae7d4732619ef2e1011fb09a6f6dba7943289fd",
+    "reused_ax/statistical_comparison.csv": "7ffce799093054969a9f04a0885c11ab7dc7cb2d36c31cf46c4bcfebd73e937d",
+    "reused_ax/WORKLOAD_ANALYSIS.md": "dad425c72fbc624f0afab1389ef756313717b60d44b8249135323116839fccbf",
+    "reused_ax/workload_model_performance.csv": "6e10e88705d1797769b003c5d5b4c7f4807dd5a7708364119f5351acaf0d9502",
+    "statistical_comparison.csv": "7bd31f00580efb5edf6b5fa64563d9f4428fb906b311bce6fa85bc8e1126d9f2",
+    "univariate_multivariate_comparison.csv": "772821079ffe09f9d1e162a58fb31cc430310900e7dbcb10855e9060ec9866e3"
+  }
+}

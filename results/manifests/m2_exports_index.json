@@ -1,0 +1,398 @@
+[
+  {
+    "node_key": "bm1_m2_export-04182d02db0526a48546aa3b",
+    "dataset": "borg",
+    "model": "persistence",
+    "seed": null,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "594110268fc0720ac5cd70d529d016eef0a58ede824b77d9e89971e28d7ab211",
+    "meta_path": "evaluation/units/bm1_m2_export-04182d02db0526a48546aa3b/m2_meta.json",
+    "asset": "REMOTE-00689",
+    "meta_sha256": "c7b6555fde0774a480b01589e88334a0b334599fc3376314b66032ecb5209872"
+  },
+  {
+    "node_key": "bm1_m2_export-097c450bcd308681d69a88fe",
+    "dataset": "borg",
+    "model": "mlr",
+    "seed": null,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "8167326e88634daf1982511dc5e9cef7cc2cd3612a3ff7d697ec59b58272711d",
+    "meta_path": "evaluation/units/bm1_m2_export-097c450bcd308681d69a88fe/m2_meta.json",
+    "asset": "REMOTE-00690",
+    "meta_sha256": "7d7be11c2a870a4924ec3bd576180c3b76a8db0429170bdd345c8a7be2902c58"
+  },
+  {
+    "node_key": "bm1_m2_export-09d2c775999f7b08b6d4c0c6",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261210,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "03cc8145ff779382d73d7599b75afdb421787888f2f03461d7deaf260cd9de78",
+    "meta_path": "evaluation/units/bm1_m2_export-09d2c775999f7b08b6d4c0c6/m2_meta.json",
+    "asset": "REMOTE-00691",
+    "meta_sha256": "f8f402f74549b01d67cb41b27793de8d34a66a4cd3b131934678144ca6eb49df"
+  },
+  {
+    "node_key": "bm1_m2_export-2e73bfc907973e7205748e30",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261211,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "234621fce9d86ea3c0b7ebed72cecda75fe875702368cebb60ad6f28626d648d",
+    "meta_path": "evaluation/units/bm1_m2_export-2e73bfc907973e7205748e30/m2_meta.json",
+    "asset": "REMOTE-00692",
+    "meta_sha256": "f0403195066af265c6e7ab983fc591b918424037385838a17a5efda5464251a8"
+  },
+  {
+    "node_key": "bm1_m2_export-35a9ac9dfe64c4cf09cc9cb4",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261211,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "71c9e8ea231c86f2752345944f23f2d91904a953941167a2fd6a18d896d89232",
+    "meta_path": "evaluation/units/bm1_m2_export-35a9ac9dfe64c4cf09cc9cb4/m2_meta.json",
+    "asset": "REMOTE-00693",
+    "meta_sha256": "e396f18a62cfb81efcba8caf8adfb0afbf7d831ddc37c2fcf6e2087d448125ce"
+  },
+  {
+    "node_key": "bm1_m2_export-4333e3d31ea52a31a6bcf62d",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261211,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "16029a1be634f06372775b5b2a5238215a8af13e8c6e45219b50f59590262690",
+    "meta_path": "evaluation/units/bm1_m2_export-4333e3d31ea52a31a6bcf62d/m2_meta.json",
+    "asset": "REMOTE-00694",
+    "meta_sha256": "2f297b4bcbc6d64cc583e3c23eaeaa00b5313f86b84415da509c79294d798723"
+  },
+  {
+    "node_key": "bm1_m2_export-5966373ca30832597f4a00a9",
+    "dataset": "alibaba",
+    "model": "mlr",
+    "seed": null,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "9428d2c97cae2f28db4bdd486e6f545af8a38a23293f9e9868c5440ce3e4c92b",
+    "meta_path": "evaluation/units/bm1_m2_export-5966373ca30832597f4a00a9/m2_meta.json",
+    "asset": "REMOTE-00695",
+    "meta_sha256": "e034ba49061a82cc76c779d5e89598dfd4e12a0fa8a4f87d1c6f7cdf4a481b9e"
+  },
+  {
+    "node_key": "bm1_m2_export-611ff73791420e442057268e",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261210,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "0f5914c3930827114254bdf831e85719a95a69052802e70232137bf6c0b8e032",
+    "meta_path": "evaluation/units/bm1_m2_export-611ff73791420e442057268e/m2_meta.json",
+    "asset": "REMOTE-00696",
+    "meta_sha256": "07cec32f73772bfeaf34a12b24aad5901cc5d47b94ae2d515b27987c375a0edb"
+  },
+  {
+    "node_key": "bm1_m2_export-64f39ead7bdc27fe246b2c8e",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261211,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "49836a98fe985f2f1b98205575623981e0ad0fcf70ea6002d4192335a9acd3d3",
+    "meta_path": "evaluation/units/bm1_m2_export-64f39ead7bdc27fe246b2c8e/m2_meta.json",
+    "asset": "REMOTE-00697",
+    "meta_sha256": "bc69d867538a07d475405272b4b3d9680a362b2560efb684b7e6fccd4598a18b"
+  },
+  {
+    "node_key": "bm1_m2_export-6baa19f7993658b3f25872f7",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261210,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "3936de297372381f98e42570de1df3104c6f60c005d941091d1ffd0706a31a6e",
+    "meta_path": "evaluation/units/bm1_m2_export-6baa19f7993658b3f25872f7/m2_meta.json",
+    "asset": "REMOTE-00698",
+    "meta_sha256": "5e5c8b9020e8230debe52d7dbb5ffd07c7bef36f4197ec3590b9da0893941e9d"
+  },
+  {
+    "node_key": "bm1_m2_export-7384ed3d35f0c7878b593716",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261209,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "55c857a04afd9dc2313f04bab61632e0af0f74dd180628407de3bc3e18295163",
+    "meta_path": "evaluation/units/bm1_m2_export-7384ed3d35f0c7878b593716/m2_meta.json",
+    "asset": "REMOTE-00699",
+    "meta_sha256": "7b4b01465b6d75dcc9da108816706bd39aad01e20acb2458e81635f6a433cda2"
+  },
+  {
+    "node_key": "bm1_m2_export-795531ab219614fc2ea8d92f",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261211,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "8b750d4172cd793cfe7ea60bd848665a5c34cea5ef64c5f4ddda711fcda37b58",
+    "meta_path": "evaluation/units/bm1_m2_export-795531ab219614fc2ea8d92f/m2_meta.json",
+    "asset": "REMOTE-00700",
+    "meta_sha256": "46e0b2832b2a80002ed270b6efea82ef3a280601b34ffa6eadf626705eb858a9"
+  },
+  {
+    "node_key": "bm1_m2_export-7a65d92f925a2ea2594b76f1",
+    "dataset": "alibaba",
+    "model": "itransformer",
+    "seed": 20261209,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "a69fcb0d2c3846213b6ee6c866dc9842eac0e280a434f4e39a84896fac760f44",
+    "meta_path": "evaluation/units/bm1_m2_export-7a65d92f925a2ea2594b76f1/m2_meta.json",
+    "asset": "REMOTE-00701",
+    "meta_sha256": "3a93ddbe98bbe906619594519e35f417d665cc758b441db09c0eaf7e9c7516b2"
+  },
+  {
+    "node_key": "bm1_m2_export-8e94f451fd0abe8e16bdc42a",
+    "dataset": "alibaba",
+    "model": "lstm",
+    "seed": 20261210,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "28267e12400a2b482f9752d4e497fc04efc0a7959c9fa783dcbc885bd0c2a426",
+    "meta_path": "evaluation/units/bm1_m2_export-8e94f451fd0abe8e16bdc42a/m2_meta.json",
+    "asset": "REMOTE-00702",
+    "meta_sha256": "1ebc9c0be699e526bef1d092c6e8d0705aa6821eb624c8add86c3e692a760c43"
+  },
+  {
+    "node_key": "bm1_m2_export-a1074add64dc45a4bbc219d8",
+    "dataset": "borg",
+    "model": "patchtst",
+    "seed": 20261209,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "1af068029c88320192c914c9d8ff40b02fd422ed1bb3c0be074c20616b612787",
+    "meta_path": "evaluation/units/bm1_m2_export-a1074add64dc45a4bbc219d8/m2_meta.json",
+    "asset": "REMOTE-00703",
+    "meta_sha256": "5af00f4a3255804c768b3b206de79855701098d62af66e3f0ddda0d4d718ebdd"
+  },
+  {
+    "node_key": "bm1_m2_export-be24bd7bb4a911a805271d64",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261211,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "0d29a7e49b2cdf6a4480ad1c74f455c6a0f11f78568d0efaf20ccde609f93fad",
+    "meta_path": "evaluation/units/bm1_m2_export-be24bd7bb4a911a805271d64/m2_meta.json",
+    "asset": "REMOTE-00704",
+    "meta_sha256": "f6d20979ad4130a76a9a4c5ab0f2dba72eb5872789867c3e1c3c1c316449ab3b"
+  },
+  {
+    "node_key": "bm1_m2_export-ced686f4e92b51c1606a96af",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261209,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "649fbf2b6e0d01aaceb7762130fc3072300e6f2029a7a3ee4e3a329e502c005b",
+    "meta_path": "evaluation/units/bm1_m2_export-ced686f4e92b51c1606a96af/m2_meta.json",
+    "asset": "REMOTE-00705",
+    "meta_sha256": "505c8a89e9a41f2fe7fe098ca3e379c7a2eafa0200885055c3b522a1d901442d"
+  },
+  {
+    "node_key": "bm1_m2_export-df3338be23956cfdfa039189",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261209,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "876a17a0dd34fe57b76206ce904ebba6d4f669f71f19b07ba977dc62246eaf23",
+    "meta_path": "evaluation/units/bm1_m2_export-df3338be23956cfdfa039189/m2_meta.json",
+    "asset": "REMOTE-00706",
+    "meta_sha256": "1bbe39b2fadc8a8bb0961c168c22fe3e264a701d46920c4d9b8f6651da0d9613"
+  },
+  {
+    "node_key": "bm1_m2_export-e3417af59f562c780b99cb45",
+    "dataset": "borg",
+    "model": "lstm",
+    "seed": 20261210,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "5ae83b76a109cd78cc07c4061e9d588c40853145222094ed44b8be188d1826fd",
+    "meta_path": "evaluation/units/bm1_m2_export-e3417af59f562c780b99cb45/m2_meta.json",
+    "asset": "REMOTE-00707",
+    "meta_sha256": "b97e0b0c7e46db487dd97dc3d2ee898b5b1e4f95b431500e3e6669d1ea634789"
+  },
+  {
+    "node_key": "bm1_m2_export-e51283aba5400ccb83fae787",
+    "dataset": "alibaba",
+    "model": "patchtst",
+    "seed": 20261210,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "3090e223728b95e4d748255e4a60a058b0e59e0ac041dec2b2c5a9c0dedfa9bd",
+    "meta_path": "evaluation/units/bm1_m2_export-e51283aba5400ccb83fae787/m2_meta.json",
+    "asset": "REMOTE-00708",
+    "meta_sha256": "483df0c55e1503d8e673b1bef18e0ff461bff207a79dd4aef43bbac499fbac9a"
+  },
+  {
+    "node_key": "bm1_m2_export-edeb74fcfe7a49bd03832fa1",
+    "dataset": "alibaba",
+    "model": "persistence",
+    "seed": null,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 421562,
+    "servers": 100,
+    "workloads": 1512,
+    "cohort_sha256": "ce545da744a0be82d27db75306ae3422dfb3f24e2eaf88348bc84255e7dbef66",
+    "predictions_sha256": "c0f778d38072b5695c8db5bad59e2a6178b18b60e97fd3123645274639d32724",
+    "meta_path": "evaluation/units/bm1_m2_export-edeb74fcfe7a49bd03832fa1/m2_meta.json",
+    "asset": "REMOTE-00709",
+    "meta_sha256": "2a4dde2f9aeb7c280d61f06570071e0d25d4947a166c8df472b00e605ac5dcdd"
+  },
+  {
+    "node_key": "bm1_m2_export-f1b1c61d7cfa344b501ddac5",
+    "dataset": "borg",
+    "model": "itransformer",
+    "seed": 20261209,
+    "split": "m2_train",
+    "days": [
+      4
+    ],
+    "count": 1820910,
+    "servers": 100,
+    "workloads": 9136,
+    "cohort_sha256": "b74aaca3b419a1f1801543152233ce58f99c2118de655c8f090a97db21e3a2bb",
+    "predictions_sha256": "3ffee6808c017e8cd3df89bc4a084fa01fb3044a50b582f1a47ff26a05c4b85f",
+    "meta_path": "evaluation/units/bm1_m2_export-f1b1c61d7cfa344b501ddac5/m2_meta.json",
+    "asset": "REMOTE-00710",
+    "meta_sha256": "b57f4560673299487764b8b66aa8ead14635d3d27a76f681b90819df1d131090"
+  }
+]

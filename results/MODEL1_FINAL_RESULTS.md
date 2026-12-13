@@ -258,7 +258,7 @@ Day 1–3 학습 입력 분포만으로 정의한 워크로드 유형별 Day 5 M
   1. **체계적 피크 과소예측 위험**: 평균 오차 최소화(MSE/MAE)로 학습된 점 예측 모델의 `max(ŷ_1..ŷ_6)`를 그대로 자원 할당량으로 쓰면, CPU 기준 **Alibaba 48.6%~75.2%(iTransformer 68.3%, PatchTST 67.5%)**, **Borg 52.0%~82.1%(iTransformer/PatchTST 72.9%)**의 창에서 30분 최대 사용량을 과소예측한다.
   2. **정확도 vs 과소예측 빈도 트레이드오프**: **iTransformer와 PatchTST**는 Peak MAE·Peak RMSE와 **조건부 과소예측 크기(평균·p90·p95·p99)**가 전 5개 모델 중 가장 작아(Alibaba CPU p95 `0.00224`, Borg CPU p95 `0.0106`~`0.0107`) **Model 2의 기본 예측기(backbone)로 가장 적합**하다. 단, 점 예측의 조건부 평균 수축 때문에 과소예측 발생 빈도는 68–73%로 높으므로, **Model 2는 반드시 Model 1의 미래 6시점 예측 궤적과 과거 변동성/꼬리 오차 분포를 입력받아 안전 마진 또는 자원 결정 정책을 학습해야 한다.**
   3. **Horizon 증가에 따른 오차 누적**: 전 5개 모델 모두 `+5분(h1)`에서 `+30분(h6)`으로 갈수록 CPU/MEM MAE가 단조 증가하며(`+40%`~`+140%`), 장기 horizon의 불확실성이 피크 과소예측의 주원인이다.
-  4. **Model 2 표준 전달 산출물**: Model 1 학습에 전혀 사용되지 않은 **Day 4 (`m2_train`)**에서 최종 5개 모델 전체 **22개 표준 예측 번들**(Alibaba 421,562창, Borg 1,820,910창)을 생성·SHA-256 검증 완료했다. `m2_exports_index.json`과 `m2_interface.M2ForecastBundle`을 통해 11개 필수 필드(Dataset, Server ID, Workload ID, Decision timestamp, 과거 관측 시계열, 미래 6개 예측값, 미래 실제 관측값, 유효 마스크, Model/Seed, 분할 정보, 계보)를 일관되게 로드할 수 있다.
+  4. **Model 2 표준 전달 산출물**: Model 1 학습에 전혀 사용되지 않은 **Day 4 (`m2_train`)**에서 최종 5개 모델 전체 **22개 표준 예측 번들**(Alibaba 421,562창, Borg 1,820,910창)을 생성·SHA-256 검증 완료했다. [전달 인덱스](manifests/m2_exports_index.json)와 `forecasting.m2_interface.M2ForecastBundle`을 통해 [필수 필드 11개](../docs/guides/handoff.md)와 추가 계보 필드 `lineage`를 읽을 수 있다. `model_name`과 `seed`는 별개 필드다.
 
 ---
 

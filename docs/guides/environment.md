@@ -17,7 +17,8 @@
 
 - `requirements_v2.txt`의 핀을 따랐다. 복원된 A+3 실행 기록 51개에서 NumPy 2.4.6, DuckDB 1.5.6, PyTorch 2.8.0+cu128, SciPy 1.17.1, filelock 3.32.7, PyYAML 6.0.4, LightGBM 4.6.0, ClearML 2.3.0을 확인했다. `requirements_post.txt`의 Matplotlib 범위는 `>=3.8,<4`다. 과거 v1의 느슨한 범위는 [원래 이력](../history/README.md)에 남아 있다.
 - PyTorch 2.8.0용 휠과 나머지 패키지를 함께 설치할 수 있는 64비트 Python 환경을 선택한다. Python 3.12를 첫 후보로 권장한다. 검증 PC의 Python 3.14에 원격 학습용 핀이 설치된다고 가정하지 않는다. 원격 실행의 정확한 Python 패치 및 모든 OS 빌드는 확인되지 않았다.
-- Windows 검증 PC의 기존 환경은 Python 3.14.6, NumPy 2.5.2, DuckDB 2.0.1, PyTorch 2.14.1+cu126, SciPy 1.18.1, Matplotlib 3.11.2, PyYAML 6.0.3, filelock 3.32.3, LightGBM 4.6.0, Pillow 12.3.0, pytest 9.2.0이었다. CPU에서 복구·비교했다. 테스트 도구는 검증 PC 버전을 사용한다. 새 가상환경의 패키지 해석과 설치, GPU 학습, Linux·macOS 동작은 검증하지 않았다.
+- Windows 검증 PC의 기존 환경은 Python 3.14.6, NumPy 2.5.2, DuckDB 2.0.1, PyTorch 2.14.1+cu126, SciPy 1.18.1, Matplotlib 3.11.2, PyYAML 6.0.3, filelock 3.32.3, LightGBM 4.6.0, Pillow 12.3.0, pytest 9.2.0이었다. CPU에서 복구·비교했다. 테스트 도구는 검증 PC 버전을 사용한다. 이 환경은 기존 복구본 검증에 사용했다.
+- Windows x64의 새 Python 3.12.16 가상환경에서 위 기본·분석·테스트 의존성을 설치했다. PyTorch 2.8.0 CPU로 일반 실행, 복구, 실제 자산 테스트 및 오프라인 재발행을 확인했다. GPU 학습과 Linux·macOS 동작은 검증하지 않았다.
 - CUDA 12.8용 빌드에는 호환 NVIDIA 장치 및 드라이버가 필요하다. OLS 학습은 CPU를 사용한다. CUDA 사용 전 `python -c "import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())"`로 확인한다. 기존 CMD 실행 도구는 Windows 전용이다.
 
 ## 테스트

@@ -44,3 +44,5 @@ python -m forecasting verify --assets C:\private\fresh --dataset-root C:\private
 ```
 
 `--dataset-root` 생략 시 `<assets>/dataset`을 사용한다. 새 캐시만 있으면 Persistence와 로컬 학습을 사용할 수 있다. 별도로 받은 가중치는 `--checkpoint`로 명시한다. 전처리 중단 시 기존 출력을 덮어쓰지 말고 다른 새 경로를 선택한다.
+
+백업 캐시는 DuckDB 2.0.1로 작성했다. 문서 기본 버전 1.5.6으로 다시 만들면 두 도메인의 `task_index.parquet`는 작성기 정보와 파일 해시가 달라진다. Windows CPU 검증에서 두 인덱스의 스키마, 행 순서와 모든 값은 일치했고 나머지 28개 파일의 SHA-256도 일치했다. 30개 모두 동일한 바이트가 필요하면 백업 캐시를 복구한다. 별도 환경에서 DuckDB 2.0.1로 재생성해도 30개 해시가 일치했다.

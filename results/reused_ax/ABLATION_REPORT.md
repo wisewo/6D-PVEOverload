@@ -5,7 +5,7 @@ A+ 학습 361건, A-X 248개 노드, A4 재사용 3개.
 두 ablation CSV의 initial_train_mse, final_train_mse, last_epoch_mse_change는 고정 예산 안에서의 최적화 경과를 나타낸다. 마지막 MSE가 감소하더라도 추가 epoch의 Day 5 이득은 여기서 추정할 수 없다.
 Patch 공통 head도 토큰 수, 위치 임베딩, FLOP와 수용영역은 다르다. 채널 결합 대조는 동일한 개수의 활성 계수를 갖지만 비선형 기저의 입력이 다르다. TSMixer time-only의 공동 LayerNorm은 변수 정보를 전달한다. 서버 bootstrap은 두 도메인 내부 불확실성만 나타내며 새로운 날짜나 시스템에 대한 보장은 없다.
 전체 결과 및 반대 방향의 결과는 [가설별 결과](HYPOTHESIS_RESULTS.md)와 [통계 비교](statistical_comparison.csv)에 있다.
-승인 대기 중인 B는 576건(기존 대비 +453), C는 140건(+0)이다. A+ 확정 전문가 11종을 사용하며 B·C 승인 해시와 세부 작업 수는 [후속 계획](../../docs/history/README.md)에 있다.
+A-X 당시 승인 대기 중인 B는 576건(기존 대비 +453), C는 140건(+0)이었다. 당시 계획은 A+ 확정 전문가 11종을 사용한다. 승인 정보는 비공개이며, 원래 계획의 위치와 실제 후속 실행은 [연구 이력](../../docs/history/README.md)에서 확인할 수 있다.
 
 | 도메인 | 대조군 → 처리군 | ΔMAE | 95% CI | 상대 변화 |
 |---|---|---:|---|---:|

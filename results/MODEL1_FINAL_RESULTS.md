@@ -8,14 +8,27 @@
 
 - **원격 ClearML 실행 Commit SHA**: `673d0c6d0edcd05178cb58dfb198859f3d73e15a`
 - **Dataset**: `preprocessed-v1.6` (5분 간격, 기본 입력 2시간[24 steps] → 예측 30분[6 steps])
-- **데이터 분할 및 타당성 한계**: Day 1–3(`m1_train`: 학습), Day 4(`m2_train`: Model 1 학습 미사용, Model 2 학습용 예측 생성), Day 5(`val`: 기존 v1·A-X 평가 이력 있음), Day 6(`test`: 기존 v1 평가 이력 있음). 신규 미사용 Day 7+는 존재하지 않으므로 Day 5 결과는 독립 미사용 테스트가 아닌 **확정 모델에 대한 통제된 후속 재평가**로 해석한다.
+- **데이터 분할**은 모델별로 다음과 같다.
+
+| 단계 | Model 1 · 사용량 예측 | Model 2 · 자원 할당 |
+|---|---|---|
+| 학습 | 1~2일차 | 4일차에 학습형 정책 훈련 |
+| 검증 | 3일차에 모델 및 하이퍼파라미터 선정 | 5일차에 정책 설정 선택 및 할당량 보정 |
+| 테스트 | **5일차**에 확정된 5개 모델의 예측 오차 비교 | **6일차**에 할당 정책의 위반율과 여유율 평가 |
+
+3일차 검증을 마친 뒤 확정한 설정으로 1~3일차 전체를 다시 학습했다. 자원 할당 실험에는 3일차 검증에서 선정한 PatchTST를 고정하고 4~6일차의 예측값을 생성했다. 5일차 테스트에서 iTransformer의 MAE가 더 낮았지만 이 결과로 할당 실험용 모델을 다시 선정하지 않았다.
+
+공통 데이터 파일의 `val`(5일차)과 `test`(6일차)는 Model 2의 단계에 맞춘 이름이다. 5일차는 Model 1의 테스트와 Model 2의 검증을 겸한다.
+
+**평가 범위.** 여기서 테스트는 최종 실험에서 모델과 설정을 고정한 후 성능을 측정한 단계를 뜻한다. 5일차는 v1과 A-X, 6일차는 v1에서도 평가에 사용됐다. 따라서 연구 전 과정을 통틀어 처음 평가한 데이터라는 의미는 아니다.
+
 - **최종 비교 모델 (5종 고정)**: `Persistence`, `OLS MLR` (Ordinary Least Squares, 절편 포함, `rcond=1e-12`, Ridge/Lasso 미사용), `LSTM`, `PatchTST`, `iTransformer`. 확률적 신경망 3종은 3개 Seed(`20261209, 20261210, 20261211`) 평균±표본 표준편차(ddof=1), 결정론적 2종은 단일 실행으로 보고한다.
 - **통계 검정**: 모든 주요 비교는 동일 평가 표본에서 서버 단위 paired bootstrap **4,999회**, 95% 백분위 신뢰구간, 연구질문 family별 **Holm 다중비교 보정**(`α=0.05`)을 적용했다. 표본 부족 구간(`servers < 8` 또는 `windows < 100`)은 판단 보류한다.
 - **제외 및 보존 범위**: Model 2 구현, Oracle/Router/Allocation/Quantile Regression 및 Phase C는 제외했다. 기존 탐색 후보 7종(Vanilla Transformer, TSMixer, TCN, DLinear, NLinear, LightGBM, Moving Average)의 A/A+/A-X 기록은 [연구 이력](../docs/history/README.md)과 [A-X 재사용 자료](reused_ax/ABLATION_REPORT.md)에서 추적한다.
 
 ---
 
-## RQ4. 최종 5개 모델 기본 예측 성능 및 계산 비용 (Phase B0, Day 5)
+## RQ4. 최종 5개 모델 기본 예측 성능 및 계산 비용 (Phase B0, Day 5 테스트)
 
 ![RQ4 Model Comparison](figures/rq4_model_comparison.png)
 
